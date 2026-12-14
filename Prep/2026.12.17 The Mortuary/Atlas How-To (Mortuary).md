@@ -139,4 +139,4 @@ In the DM panel, press **Sound** to turn it on (it starts off). Then:
 
 Sound credits: `atlas-vtt/assets/mortuary/sounds/effects/CREDITS.md`.
 
-*Art and map credits: `atlas-vtt/assets/mortuary/CREDITS.md`. Maps by Dyson Logos (free for personal use).*
+*Art and map credits: `atlas-vtt/assets/mortuary/CREDITS.md`. Maps by Dyson Logos (free for personal use): [Basilica](https://dysonlogos.blog/wp-content/uploads/2024/09/basilica.jpg), [Ossuary](https://dysonlogos.blog/wp-content/uploads/2025/11/ossuary-of-whispers-untagged.png), [Sewers](https://dysonlogos.blog/wp-content/uploads/2022/08/imperial-sewers.jpg).*

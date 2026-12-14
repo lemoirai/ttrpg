@@ -10,9 +10,9 @@ FILES = HERE / "files"
 PREP = HERE.parent / "Prep" / "2026.12.17 The Mortuary"
 PREP_DEST = "ttrpg-sync/ttrpg-sync/Excluded/Mortuary (17 Dec)"  # where the scenes look for the notes
 NEEDED = {
-    "atlas-vtt/assets/mortuary/maps/1-mortuary.jpg": "https://dysonlogos.blog/2024/09/13/the-cinereous-basilica/ (basilica.jpg)",
-    "atlas-vtt/assets/mortuary/maps/2-ossuary.jpg": "https://dysonlogos.blog/2025/11/21/the-ossuary-of-whispers/ (the untagged PNG, saved as JPG at the same size)",
-    "atlas-vtt/assets/mortuary/maps/3-sewers.jpg": "https://dysonlogos.blog/2022/08/31/the-imperial-sewers/ (imperial-sewers.jpg)",
+    "atlas-vtt/assets/mortuary/maps/1-mortuary.jpg": "https://dysonlogos.blog/wp-content/uploads/2024/09/basilica.jpg (use as is)",
+    "atlas-vtt/assets/mortuary/maps/2-ossuary.jpg": "https://dysonlogos.blog/wp-content/uploads/2025/11/ossuary-of-whispers-untagged.png (scale to 3000 x 3300 and save as JPG)",
+    "atlas-vtt/assets/mortuary/maps/3-sewers.jpg": "https://dysonlogos.blog/wp-content/uploads/2022/08/imperial-sewers.jpg (use as is)",
     "atlas-vtt/assets/mortuary/art/pc-lash.png": "Lash's own character art (ask the player, or use any portrait)",
 }
 
