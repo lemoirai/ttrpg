@@ -1,0 +1,20 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "id": "token-mortuary-hive-rat",
+    "name": "Hive Rat",
+    "imagePath": "atlas-vtt/assets/mortuary/art/rat-brown-token.webp",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "showRing": true,
+    "ringColor": "#d94a4a",
+    "size": 1,
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797219117945,
+    "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Cranium Rat.md",
+    "thumbnailPath": "atlas-vtt/assets/thumbnails/rat-brown-token-d6807464.webp"
+  }
+}

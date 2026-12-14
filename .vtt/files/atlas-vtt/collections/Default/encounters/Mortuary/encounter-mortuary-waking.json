@@ -1,0 +1,88 @@
+{
+  "tokens": [
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-ogre-zombie",
+      "name": "Plague Ogre Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/draugr.webp",
+      "size": 2,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Ogre Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-ogre-zombie",
+      "name": "Plague Ogre Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/draugr.webp",
+      "size": 2,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Ogre Zombie.md"
+    }
+  ],
+  "difficulty": "medium",
+  "description": "1,300 XP. Already on scene 1: unhide instead of spawning there. Dial up: add the spreader at round 2.",
+  "atlasRecord": {
+    "format": 1,
+    "type": "encounter",
+    "id": "encounter-mortuary-waking",
+    "name": "Mortuary 1: The Waking (core)",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797222662495
+  }
+}

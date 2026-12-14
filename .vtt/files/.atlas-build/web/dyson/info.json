@@ -1,0 +1,187 @@
+{
+ "plaguebringer": {
+  "url": "https://dysonlogos.blog/2013/11/25/forgotten-temple-of-the-plaguebringer/",
+  "imgs": [],
+  "sizes": []
+ },
+ "cinereous": {
+  "url": "https://dysonlogos.blog/2024/09/13/the-cinereous-basilica/",
+  "imgs": [
+   "https://dysonlogos.blog/wp-content/uploads/2024/09/basilica.jpg",
+   "https://dysonlogos.blog/wp-content/uploads/2024/09/basilica.png",
+   "https://dysonlogos.blog/wp-content/uploads/2024/09/basilica-nogrid.png"
+  ],
+  "sizes": [
+   [
+    "basilica.jpg",
+    [
+     3000,
+     2400
+    ]
+   ],
+   [
+    "basilica.png",
+    [
+     12000,
+     9600
+    ]
+   ],
+   [
+    "basilica-nogrid.png",
+    [
+     12000,
+     9600
+    ]
+   ]
+  ]
+ },
+ "lost-ossuary": {
+  "url": "https://dysonlogos.blog/2016/03/18/the-lost-ossuary/",
+  "imgs": [
+   "https://dysonlogos.blog/wp-content/uploads/2016/03/cubic-dungeon-grid.jpg",
+   "https://dysonlogos.blog/wp-content/uploads/2016/03/ossuary-cartography.jpeg",
+   "https://dysonlogos.blog/wp-content/uploads/2016/03/cubic-dungeon.jpg"
+  ],
+  "sizes": [
+   [
+    "cubic-dungeon-grid.jpg",
+    [
+     2446,
+     3191
+    ]
+   ],
+   [
+    "ossuary-cartography.jpeg",
+    [
+     1276,
+     878
+    ]
+   ],
+   [
+    "cubic-dungeon.jpg",
+    [
+     2446,
+     3191
+    ]
+   ]
+  ]
+ },
+ "ossuary-whispers": {
+  "url": "https://dysonlogos.blog/2025/11/21/the-ossuary-of-whispers/",
+  "imgs": [
+   "https://dysonlogos.blog/wp-content/uploads/2025/11/ossuary-of-whispers.jpg",
+   "https://dysonlogos.blog/wp-content/uploads/2025/11/ossuary-of-whispers.png",
+   "https://dysonlogos.blog/wp-content/uploads/2025/11/ossuary-of-whispers-untagged.png",
+   "https://dysonlogos.blog/wp-content/uploads/2025/11/ossuary-of-whispers-nogrid.png"
+  ],
+  "sizes": [
+   [
+    "ossuary-of-whispers.jpg",
+    [
+     3000,
+     3300
+    ]
+   ],
+   [
+    "ossuary-of-whispers.png",
+    [
+     12000,
+     13200
+    ]
+   ],
+   [
+    "ossuary-of-whispers-untagged.png",
+    [
+     12000,
+     13200
+    ]
+   ],
+   [
+    "ossuary-of-whispers-nogrid.png",
+    [
+     12000,
+     13200
+    ]
+   ]
+  ]
+ },
+ "imperial-sewers": {
+  "url": "https://dysonlogos.blog/2022/08/31/the-imperial-sewers/",
+  "imgs": [
+   "https://dysonlogos.blog/wp-content/uploads/2022/08/imperial-sewers.jpg",
+   "https://dysonlogos.blog/wp-content/uploads/2022/08/imperial-sewers.png",
+   "https://dysonlogos.blog/wp-content/uploads/2022/08/imperial-sewers-nogrid.png"
+  ],
+  "sizes": [
+   [
+    "imperial-sewers.jpg",
+    [
+     3450,
+     4125
+    ]
+   ],
+   [
+    "imperial-sewers.png",
+    "Image size (227700000 pixels) exceeds li"
+   ],
+   [
+    "imperial-sewers-nogrid.png",
+    "Image size (227700000 pixels) exceeds li"
+   ]
+  ]
+ },
+ "delren-sewers": {
+  "url": "https://dysonlogos.blog/2023/06/05/release-the-kraken-on-the-delren-street-sewers/",
+  "imgs": [
+   "https://dysonlogos.blog/wp-content/uploads/2023/06/delren-street-sewers-kraken.jpg",
+   "https://dysonlogos.blog/wp-content/uploads/2023/06/delren-street-sewers-kraken.png"
+  ],
+  "sizes": [
+   [
+    "delren-street-sewers-kraken.jpg",
+    [
+     3100,
+     2600
+    ]
+   ],
+   [
+    "delren-street-sewers-kraken.png",
+    [
+     12400,
+     10400
+    ]
+   ]
+  ]
+ },
+ "gazul": {
+  "url": "https://dysonlogos.blog/2021/12/16/lost-hall-of-gazul-protector-of-the-dead/",
+  "imgs": [
+   "https://dysonlogos.blog/wp-content/uploads/2021/12/index-card-dwarven-temple.jpg",
+   "https://dysonlogos.blog/wp-content/uploads/2021/12/index-card-dwarven-temple.png",
+   "https://dysonlogos.blog/wp-content/uploads/2021/12/index-card-dwarven-temple-nogrid.png"
+  ],
+  "sizes": [
+   [
+    "index-card-dwarven-temple.jpg",
+    [
+     2250,
+     1350
+    ]
+   ],
+   [
+    "index-card-dwarven-temple.png",
+    [
+     9000,
+     5400
+    ]
+   ],
+   [
+    "index-card-dwarven-temple-nogrid.png",
+    [
+     9000,
+     5400
+    ]
+   ]
+  ]
+ }
+}

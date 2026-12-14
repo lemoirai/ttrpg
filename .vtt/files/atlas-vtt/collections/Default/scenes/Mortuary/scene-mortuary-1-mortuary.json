@@ -1,0 +1,15 @@
+{
+  "mapPath": "atlas-vtt/collections/Default/scenes/Mortuary/1-mortuary.atlasmap",
+  "atlasRecord": {
+    "format": 1,
+    "type": "scene",
+    "name": "Mortuary 1: The Mortuary (ground floor and crypt)",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "id": "scene-mortuary-1-mortuary",
+    "createdAt": 1797222092731,
+    "modifiedAt": 1797222092731
+  }
+}

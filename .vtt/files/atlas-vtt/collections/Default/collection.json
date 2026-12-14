@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "uid": "collection-2faaveaf735",
+  "version": 1,
+  "description": "Default collection",
+  "tags": {},
+  "settings": {
+    "conditions": [],
+    "resources": [
+      {
+        "key": "hp",
+        "name": "HP",
+        "field": "hp",
+        "direction": "drains",
+        "color": "#22c55e",
+        "defeatedWhenSpent": true,
+        "visibleToPlayers": false
+      }
+    ],
+    "randomTables": [
+      {
+        "path": "ttrpg-sync/ttrpg-sync/Excluded/Mortuary (17 Dec)/The Mortuary - Roll Tables.md",
+        "index": 0,
+        "kind": "text"
+      },
+      {
+        "path": "ttrpg-sync/ttrpg-sync/Excluded/Mortuary (17 Dec)/The Mortuary - Roll Tables.md",
+        "index": 1,
+        "kind": "text"
+      },
+      {
+        "path": "ttrpg-sync/ttrpg-sync/Excluded/Mortuary (17 Dec)/The Mortuary - Roll Tables.md",
+        "index": 2,
+        "kind": "text"
+      },
+      {
+        "path": "ttrpg-sync/ttrpg-sync/Excluded/Mortuary (17 Dec)/The Mortuary - Roll Tables.md",
+        "index": 3,
+        "kind": "text"
+      },
+      {
+        "path": "ttrpg-sync/ttrpg-sync/Excluded/Mortuary (17 Dec)/The Mortuary - Roll Tables.md",
+        "index": 4,
+        "kind": "text"
+      },
+      {
+        "path": "ttrpg-sync/ttrpg-sync/Excluded/Mortuary (17 Dec)/The Mortuary - Roll Tables.md",
+        "index": 5,
+        "kind": "text"
+      },
+      {
+        "path": "ttrpg-sync/ttrpg-sync/Excluded/Mortuary (17 Dec)/The Mortuary - Roll Tables.md",
+        "index": 6,
+        "kind": "text"
+      }
+    ]
+  },
+  "createdAt": 0,
+  "modifiedAt": 1797219117945
+}

@@ -1,0 +1,20 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "id": "token-mortuary-vecnan-cultist",
+    "name": "Vecnan Cultist",
+    "imagePath": "atlas-vtt/assets/mortuary/art/hooded-men.webp",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "showRing": true,
+    "ringColor": "#8e5bd9",
+    "size": 1,
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797219117945,
+    "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Vecnan Cultist.md",
+    "thumbnailPath": "atlas-vtt/assets/thumbnails/hooded-men-14460cd8.webp"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "map-mortuary-2-ossuary",
+  "name": "Mortuary 2: The Drains and Ossuary (below)",
+  "mapFilePath": "atlas-vtt/assets/mortuary/maps/2-ossuary.jpg",
+  "tags": [
+    "Mortuary"
+  ],
+  "collection": "Default",
+  "createdAt": 1797222092731,
+  "modifiedAt": 1797222092731,
+  "atlasRecord": {
+    "format": 1,
+    "type": "map",
+    "name": "Mortuary 2: The Drains and Ossuary (below)",
+    "mapFilePath": "atlas-vtt/assets/mortuary/maps/2-ossuary.jpg",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "id": "map-mortuary-2-ossuary",
+    "createdAt": 1797222092731,
+    "modifiedAt": 1797222092731,
+    "thumbnailPath": "atlas-vtt/assets/thumbnails/2-ossuary-0d01f982.webp"
+  }
+}

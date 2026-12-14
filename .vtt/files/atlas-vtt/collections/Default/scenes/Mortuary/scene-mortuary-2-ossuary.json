@@ -1,0 +1,15 @@
+{
+  "mapPath": "atlas-vtt/collections/Default/scenes/Mortuary/2-ossuary.atlasmap",
+  "atlasRecord": {
+    "format": 1,
+    "type": "scene",
+    "name": "Mortuary 2: The Drains and Ossuary (below)",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "id": "scene-mortuary-2-ossuary",
+    "createdAt": 1797222092731,
+    "modifiedAt": 1797222092731
+  }
+}

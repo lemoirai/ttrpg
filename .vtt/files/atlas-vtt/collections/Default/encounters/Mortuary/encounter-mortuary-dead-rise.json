@@ -1,0 +1,74 @@
+{
+  "tokens": [
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-ogre-zombie",
+      "name": "Plague Ogre Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/draugr.webp",
+      "size": 2,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Ogre Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-spreader",
+      "name": "Zombie Plague Spreader",
+      "imagePath": "atlas-vtt/assets/mortuary/art/ghoul.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Zombie Plague Spreader.md"
+    }
+  ],
+  "difficulty": "hard",
+  "description": "1,850 XP.",
+  "atlasRecord": {
+    "format": 1,
+    "type": "encounter",
+    "id": "encounter-mortuary-dead-rise",
+    "name": "Mortuary 3a: Dead Rise round 1",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797222662495
+  }
+}

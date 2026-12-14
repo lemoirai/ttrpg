@@ -1,0 +1,21 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "id": "token-mortuary-pc-herra",
+    "name": "Herra (placeholder art)",
+    "imagePath": "atlas-vtt/assets/mortuary/art/class-fighter.webp",
+    "collection": "Default",
+    "tags": [
+      "Mortuary",
+      "PC"
+    ],
+    "showRing": true,
+    "ringColor": "#e0b84a",
+    "size": 1,
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797219117945,
+    "playerCharacter": true,
+    "thumbnailPath": "atlas-vtt/assets/thumbnails/class-fighter-c5617206.webp"
+  }
+}

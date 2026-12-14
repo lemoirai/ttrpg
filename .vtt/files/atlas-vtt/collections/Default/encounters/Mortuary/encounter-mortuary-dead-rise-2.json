@@ -1,0 +1,60 @@
+{
+  "tokens": [
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md"
+    },
+    {
+      "id": "token-mortuary-plague-ogre-zombie",
+      "name": "Plague Ogre Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/draugr.webp",
+      "size": 2,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Ogre Zombie.md"
+    },
+    {
+      "id": "token-mortuary-brother-teth",
+      "name": "Brother Teth",
+      "imagePath": "atlas-vtt/assets/mortuary/art/class-occultist.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Brother Teth.md"
+    }
+  ],
+  "difficulty": "hard",
+  "description": "1,100 XP. Drop Teth if he is dead or elsewhere.",
+  "atlasRecord": {
+    "format": 1,
+    "type": "encounter",
+    "id": "encounter-mortuary-dead-rise-2",
+    "name": "Mortuary 3b: Dead Rise round 2",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797222662495
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "map-mortuary-1-mortuary",
+  "name": "Mortuary 1: The Mortuary (ground floor and crypt)",
+  "mapFilePath": "atlas-vtt/assets/mortuary/maps/1-mortuary.jpg",
+  "tags": [
+    "Mortuary"
+  ],
+  "collection": "Default",
+  "createdAt": 1797222092731,
+  "modifiedAt": 1797222092731,
+  "atlasRecord": {
+    "format": 1,
+    "type": "map",
+    "name": "Mortuary 1: The Mortuary (ground floor and crypt)",
+    "mapFilePath": "atlas-vtt/assets/mortuary/maps/1-mortuary.jpg",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "id": "map-mortuary-1-mortuary",
+    "createdAt": 1797222092731,
+    "modifiedAt": 1797222092731,
+    "thumbnailPath": "atlas-vtt/assets/thumbnails/1-mortuary-a1c24122.webp"
+  }
+}

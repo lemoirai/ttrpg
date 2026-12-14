@@ -1,0 +1,20 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "id": "token-mortuary-remembering-scout",
+    "name": "Remembering Scout",
+    "imagePath": "atlas-vtt/assets/mortuary/art/rat-traveller-token.webp",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "showRing": true,
+    "ringColor": "#c8c8c8",
+    "size": 1,
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797219117945,
+    "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Cranium Rat.md",
+    "thumbnailPath": "atlas-vtt/assets/thumbnails/rat-traveller-token-292c6715.webp"
+  }
+}

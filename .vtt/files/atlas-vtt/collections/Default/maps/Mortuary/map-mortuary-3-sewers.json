@@ -1,0 +1,25 @@
+{
+  "id": "map-mortuary-3-sewers",
+  "name": "Mortuary 3: The Hive's Sewers (way in and out)",
+  "mapFilePath": "atlas-vtt/assets/mortuary/maps/3-sewers.jpg",
+  "tags": [
+    "Mortuary"
+  ],
+  "collection": "Default",
+  "createdAt": 1797222092731,
+  "modifiedAt": 1797222092731,
+  "atlasRecord": {
+    "format": 1,
+    "type": "map",
+    "name": "Mortuary 3: The Hive's Sewers (way in and out)",
+    "mapFilePath": "atlas-vtt/assets/mortuary/maps/3-sewers.jpg",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "id": "map-mortuary-3-sewers",
+    "createdAt": 1797222092731,
+    "modifiedAt": 1797222092731,
+    "thumbnailPath": "atlas-vtt/assets/thumbnails/3-sewers-0915d22e.webp"
+  }
+}

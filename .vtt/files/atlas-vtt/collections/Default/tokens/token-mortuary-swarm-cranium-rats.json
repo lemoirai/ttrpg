@@ -1,0 +1,20 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "id": "token-mortuary-swarm-cranium-rats",
+    "name": "Swarm of Cranium Rats",
+    "imagePath": "atlas-vtt/assets/mortuary/art/rat-black-token.webp",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "showRing": true,
+    "ringColor": "#d94a4a",
+    "size": 1,
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797219117945,
+    "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Swarm of Cranium Rats.md",
+    "thumbnailPath": "atlas-vtt/assets/thumbnails/rat-black-token-1c686d51.webp"
+  }
+}

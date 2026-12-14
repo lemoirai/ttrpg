@@ -1,0 +1,25 @@
+{
+  "tokens": [
+    {
+      "id": "token-mortuary-plague-spreader",
+      "name": "Zombie Plague Spreader",
+      "imagePath": "atlas-vtt/assets/mortuary/art/ghoul.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Zombie Plague Spreader.md"
+    }
+  ],
+  "difficulty": "medium",
+  "description": "Wake Clock 7: a spreader wakes among the dead.",
+  "atlasRecord": {
+    "format": 1,
+    "type": "encounter",
+    "id": "encounter-mortuary-clock7",
+    "name": "Mortuary: Clock 7 spreader",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797219117945
+  }
+}

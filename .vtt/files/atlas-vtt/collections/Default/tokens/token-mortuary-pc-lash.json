@@ -1,0 +1,21 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "id": "token-mortuary-pc-lash",
+    "name": "Lash",
+    "imagePath": "atlas-vtt/assets/mortuary/art/pc-lash.png",
+    "collection": "Default",
+    "tags": [
+      "Mortuary",
+      "PC"
+    ],
+    "showRing": true,
+    "ringColor": "#e0b84a",
+    "size": 1,
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797219117945,
+    "playerCharacter": true,
+    "thumbnailPath": "atlas-vtt/assets/thumbnails/pc-lash-64680ec7.webp"
+  }
+}

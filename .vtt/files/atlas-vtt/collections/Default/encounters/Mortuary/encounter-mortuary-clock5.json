@@ -1,0 +1,26 @@
+{
+  "tokens": [
+    {
+      "id": "token-mortuary-plague-zombie",
+      "name": "Plague Zombie",
+      "imagePath": "atlas-vtt/assets/mortuary/art/zombie.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Plague Zombie.md",
+      "quantity": "1d4+1"
+    }
+  ],
+  "difficulty": "easy",
+  "description": "Wake Clock 5: zombies wake wherever the party isn't.",
+  "atlasRecord": {
+    "format": 1,
+    "type": "encounter",
+    "id": "encounter-mortuary-clock5",
+    "name": "Mortuary: Clock 5 wake (1d4+1)",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797219117945
+  }
+}

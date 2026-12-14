@@ -1,0 +1,20 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "id": "token-mortuary-plague-spreader",
+    "name": "Zombie Plague Spreader",
+    "imagePath": "atlas-vtt/assets/mortuary/art/ghoul.webp",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "showRing": true,
+    "ringColor": "#c8d94a",
+    "size": 1,
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797219117945,
+    "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Zombie Plague Spreader.md",
+    "thumbnailPath": "atlas-vtt/assets/thumbnails/ghoul-51f5cc01.webp"
+  }
+}

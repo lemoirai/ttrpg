@@ -1,0 +1,39 @@
+{
+  "tokens": [
+    {
+      "id": "token-mortuary-subject-c-rat",
+      "name": "Subject C Rat (freed)",
+      "imagePath": "atlas-vtt/assets/mortuary/art/rat-brown-token.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Cranium Rat.md"
+    },
+    {
+      "id": "token-mortuary-subject-c-rat",
+      "name": "Subject C Rat (freed)",
+      "imagePath": "atlas-vtt/assets/mortuary/art/rat-brown-token.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Cranium Rat.md"
+    },
+    {
+      "id": "token-mortuary-subject-c-rat",
+      "name": "Subject C Rat (freed)",
+      "imagePath": "atlas-vtt/assets/mortuary/art/rat-brown-token.webp",
+      "size": 1,
+      "statblockPath": "atlas-vtt/collections/Default/statblocks/Mortuary/Cranium Rat.md"
+    }
+  ],
+  "difficulty": "easy",
+  "description": "Mercy: free them for telepathic warnings.",
+  "atlasRecord": {
+    "format": 1,
+    "type": "encounter",
+    "id": "encounter-mortuary-subject-c",
+    "name": "Mortuary: Subject group C (3 freed rats)",
+    "collection": "Default",
+    "tags": [
+      "Mortuary"
+    ],
+    "createdAt": 1797219117945,
+    "modifiedAt": 1797219117945
+  }
+}
