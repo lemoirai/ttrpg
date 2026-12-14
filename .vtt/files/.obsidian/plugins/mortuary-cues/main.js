@@ -1,6 +1,6 @@
 // Mortuary cues: buttons in DM notes that drive Atlas VTT scenes.
 // Uses Atlas's internal store (tested on 0.22.1); an Atlas update may break it.
-const { Plugin, Notice, TFile, ItemView, MarkdownRenderChild, setIcon } = require("obsidian");
+const { Plugin, Notice, TFile, ItemView, MarkdownRenderChild, Modal, MarkdownRenderer, setIcon } = require("obsidian");
 const PANEL = "mortuary-dm-panel";
 const SCENES = "atlas-vtt/collections/Default/scenes/Mortuary/";
 const MAPS = [["1-mortuary", "Mortuary"], ["2-ossuary", "Ossuary"], ["3-sewers", "Sewers"]].map(([f, name]) => ({ name, scene: `${SCENES}${f}.atlasmap` }));
@@ -39,6 +39,7 @@ function parseTables(md) {
     return { title: lines[0].replace(/\s*\(.*$/, "").trim(), head: rows[0].slice(1), rows: rows.slice(2) };
   }).filter(Boolean);
 }
+const TOOLKIT = "Vecna's Reach - DM Toolkit";
 const plain = (t) => t.replace(/\*\*|\*|`/g, "").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1");
 
 // cranium-rat factions: each can act as one mind when the DM switches Hivemind on
@@ -76,10 +77,19 @@ module.exports = class MortuaryCues extends Plugin {
     this.registerInterval(window.setInterval(() => this.mapButtons(), 1500));
     this.app.workspace.onLayoutReady(() => this.mapButtons());
     this.register(() => document.querySelectorAll(".mortuary-map-button").forEach((b) => b.remove()));
+    // "Back to text": remember the note you were last reading, or pressed a button in
+    this.origin = null;
+    this.registerEvent(this.app.workspace.on("active-leaf-change", (leaf) => {
+      if (leaf?.view?.getViewType() !== "markdown" || !leaf.view.file) return;
+      this.origin = { leaf, path: leaf.view.file.path, line: null };
+      this.changed();
+    }));
+    this.registerMarkdownPostProcessor((el, ctx) => this.chips(el, ctx));
     this.registerMarkdownCodeBlockProcessor("mortuary", (src, el, ctx) => {
       const keys = ((src.match(/rooms?:\s*(.+)/) || [])[1] || "").split(",").map((k) => k.trim()).filter(Boolean);
       const unknown = keys.filter((k) => !this.rooms[k]);
       if (!keys.length || unknown.length) { el.createEl("p", { text: `Mortuary cues: unknown room "${unknown.join(", ")}"` }); return; }
+      this.markOrigin(el, el, ctx);
       const child = new MarkdownRenderChild(el);
       ctx.addChild(child);
       const bar = this.row(el, "Fight");
@@ -87,6 +97,74 @@ module.exports = class MortuaryCues extends Plugin {
       this.live(child, this.fightRow(bar, this.rooms[keys[0]]));
       for (const key of keys) this.roomRow(this.row(el, this.rooms[key].name), this.rooms[key]);
     });
+  }
+
+  // Pressing anything inside `target` makes this spot in the note the place to come back to.
+  markOrigin(target, el, ctx) {
+    target.addEventListener("click", () => {
+      const leaf = this.app.workspace.getLeavesOfType("markdown").find((l) => l.view.containerEl.contains(target));
+      this.origin = { leaf, path: ctx.sourcePath, line: ctx.getSectionInfo(el)?.lineStart ?? null };
+      this.changed();
+    }, true);
+  }
+
+  // Inline `vtt:scene 2`, `vtt:roll Omens` and `vtt:handout A` become buttons.
+  chips(el, ctx) {
+    for (const code of Array.from(el.querySelectorAll("code"))) {
+      if (code.parentElement?.tagName === "PRE") continue;
+      const m = code.textContent.match(/^vtt:(scene|roll|handout)\s+(.+)$/);
+      if (!m) continue;
+      const [, verb, arg] = m, span = createSpan();
+      code.replaceWith(span);
+      if (verb === "scene" && MAPS[arg - 1]) button(span, "map", `Scene ${arg}`, () => this.open(MAPS[arg - 1], true), `Open the ${MAPS[arg - 1].name} map`);
+      else if (verb === "roll") button(span, "dices", `Roll ${arg}`, async () => {
+        const r = await this.rollTable(arg);
+        new Notice(`${r.title}: ${r.n}\n${r.text}`, 15000);
+      });
+      else if (verb === "handout") button(span, "scroll-text", `Handout ${arg}`, () => this.handout(arg), "Show the players' text");
+      else span.setText(code.textContent);
+      this.markOrigin(span, el, ctx);
+    }
+  }
+
+  async handout(letter) {
+    const file = this.app.metadataCache.getFirstLinkpathDest(TOOLKIT, "");
+    if (!file) throw new Error("the DM Toolkit note isn't in this vault");
+    const md = await this.app.vault.cachedRead(file);
+    const part = md.split(/^(?=\*\*[A-Z] — )/m).find((x) => x.startsWith(`**${letter} — `));
+    if (!part) throw new Error(`handout ${letter} not found in the toolkit`);
+    const title = part.slice(2, part.indexOf("**", 2));
+    // only the quoted lines: anything outside them is for the DM
+    const text = part.split("\n").filter((l) => l.startsWith(">")).map((l) => l.replace(/^> ?/, "")).join("\n");
+    const modal = new Modal(this.app);
+    modal.titleEl.setText(title);
+    modal.contentEl.style.cssText = "font-size:1.3em;user-select:text";
+    await MarkdownRenderer.render(this.app, text, modal.contentEl, file.path, this);
+    modal.open();
+  }
+
+  async backToText() {
+    const o = this.origin, ws = this.app.workspace;
+    if (!o) return;
+    const notes = ws.getLeavesOfType("markdown");
+    let leaf = notes.includes(o.leaf) && o.leaf.view.file?.path === o.path ? o.leaf : notes.find((l) => l.view.file?.path === o.path);
+    if (!leaf) { leaf = ws.getLeaf("tab"); await leaf.openFile(this.app.vault.getAbstractFileByPath(o.path)); }
+    ws.revealLeaf(leaf);
+    ws.setActiveLeaf(leaf, { focus: true });
+    if (o.line === null) return;
+    await sleep(150);
+    leaf.view.currentMode.applyScroll(o.line);
+  }
+
+  // Returns a function that brings the button's label and state up to date.
+  backButton(parent) {
+    const b = button(parent, "book-open", "Back to text", () => this.backToText());
+    const paint = () => {
+      b.disabled = !this.origin;
+      b.title = this.origin ? this.origin.path.split("/").pop().replace(/\.md$/, "") : "No note opened yet";
+    };
+    paint();
+    return paint;
   }
 
   row(el, title) {
@@ -146,10 +224,12 @@ module.exports = class MortuaryCues extends Plugin {
     for (const leaf of this.app.workspace.getLeavesOfType("atlas-vtt")) {
       const el = leaf.view.containerEl;
       if (el.querySelector(".mortuary-map-button")) continue;
-      const b = button(el, "swords", "DM panel", () => this.showPanel(), "Rooms, fights, tables and undo");
-      b.addClass("mortuary-map-button");
       el.style.position = "relative";
-      b.style.cssText += ";position:absolute;top:8px;right:12px;z-index:50";
+      const bar = el.createDiv({ cls: "mortuary-map-button" });
+      bar.style.cssText = "position:absolute;top:8px;right:12px;z-index:50;display:flex;gap:6px";
+      const paint = this.backButton(bar);
+      this.watchers.add(paint);
+      button(bar, "swords", "DM panel", () => this.showPanel(), "Rooms, fights, tables and undo");
     }
   }
 
@@ -186,6 +266,7 @@ module.exports = class MortuaryCues extends Plugin {
     this.results.unshift({ title, n, text });
     this.results.length = Math.min(this.results.length, 6);
     this.changed();
+    return this.results[0];
   }
 
   // Returns the Atlas store with the room's scene loaded. Stays on the note unless `focus`.
@@ -365,7 +446,9 @@ class DmPanel extends ItemView {
     const head = (t) => el.createEl("h6", { text: t }).style.cssText = "margin:14px 0 6px";
     const stack = () => { const d = el.createDiv(); d.style.cssText = "display:flex;flex-wrap:wrap;gap:4px"; return d; };
 
-    p.undoButton(stack());
+    const top2 = stack();
+    p.backButton(top2);
+    p.undoButton(top2);
 
     head("Map");
     const maps = stack();

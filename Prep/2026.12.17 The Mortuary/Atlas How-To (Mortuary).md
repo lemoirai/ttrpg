@@ -104,6 +104,11 @@ The same buttons are in two places: the **DM panel** beside the map, and a block
 - Pressing **Spawn** twice spawns twice: press Undo.
 - Made by the local plugin **Mortuary cues** (Settings → Community plugins). It relies on Atlas 0.22.1's internals, so **don't update Atlas before the session**. If a button fails, the manual steps above still work.
 
+## Jump between text and map
+- **In the prep**, small buttons sit in the sentences: **Scene 1/2/3** opens that map, **Roll …** rolls a table and shows the result, **Handout A–J** pops up only the players' text (read it out, or show your screen).
+- **Back to text** (top right of the map, and in the DM panel) returns you to the line whose button you last pressed, or else to the note you were last reading.
+- Following an ordinary link between notes? Use the **←** arrow at the top left of the note.
+
 ## Reset a scene
 Rehearsing leaves changes (revealed rooms, moved or spawned tokens). Undo works for fog; delete spawned tokens by hand. To start completely fresh, ask Claude to rebuild the scenes.
 
