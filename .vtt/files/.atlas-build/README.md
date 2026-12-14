@@ -9,3 +9,4 @@
 - `cue_rooms.py` regenerates the button plugin's `rooms.json` from `walk.json` (room outlines) and the current scenes.
 - The button plugin itself is `.obsidian/plugins/mortuary-cues/` (hand-written `main.js`; enable it under Community plugins). Built against Atlas VTT 0.22.1.
 - None of this, nor the scenes, maps, statblocks or encounters, is in the public `ttrpg` repo. Back up the vault to keep it.
+- The plugin's `start.json` is what **Reset** returns to. After a rebuild, run `atlas/capture-start.js` (see the top of that file).

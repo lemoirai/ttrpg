@@ -109,7 +109,15 @@ The same buttons are in two places: the **DM panel** beside the map, and a block
 - **Back to text** (top right of the map, and in the DM panel) returns you to the line whose button you last pressed, or else to the note you were last reading.
 - Following an ordinary link between notes? Use the **←** arrow at the top left of the note.
 
-## Reset a scene
-Rehearsing leaves changes (revealed rooms, moved or spawned tokens). Undo works for fog; delete spawned tokens by hand. To start completely fresh, ask Claude to rebuild the scenes.
+## Save, load, reset
+In the **DM panel**, pick the map first. Each map has **one save**.
+
+| Button | What it does |
+|---|---|
+| **Save** | Keeps the map as it is now: creatures (position, hit points, hidden or shown), fog and initiative. Asks before replacing an older save |
+| **Load** | Goes back to that save |
+| **Reset** | Goes back to the beginning, and removes spawned creatures. Your save is kept |
+
+**Undo** reverses a Load or a Reset. Pins, drawings and your zoom are left alone.
 
 *Art and map credits: `atlas-vtt/assets/mortuary/CREDITS.md`. Maps by Dyson Logos (free for personal use).*

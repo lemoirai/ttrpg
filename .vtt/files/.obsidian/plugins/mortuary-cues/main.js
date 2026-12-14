@@ -65,6 +65,10 @@ function inside(pt, poly) {
 module.exports = class MortuaryCues extends Plugin {
   async onload() {
     this.rooms = JSON.parse(await this.app.vault.adapter.read(`${this.manifest.dir}/rooms.json`));
+    // Per map: "start" is the fixed beginning Reset returns to; "saved" is the one slot Save and Load use.
+    const read = async (name) => JSON.parse(await this.app.vault.adapter.read(`${this.manifest.dir}/${name}`).catch(() => "{}"));
+    this.start = await read("start.json");
+    this.saved = await read("saved.json");
     this.settings = Object.assign({ hivemind: false }, await this.loadData());
     this.history = [];
     this.results = [];
@@ -382,6 +386,66 @@ module.exports = class MortuaryCues extends Plugin {
     new Notice({ start: "Combat started", end: "Combat ended", clear: "Initiative cleared" }[what]);
   }
 
+  // Creatures (with HP and position), fog and initiative of the open map.
+  snapshot(store) {
+    const s = store.getState();
+    return JSON.parse(JSON.stringify({ tokens: s.objects.tokens, fog: s.objects.fog, initiative: s.initiative }));
+  }
+
+  apply(store, snap) {
+    const objects = store.getState().objects;
+    const initiative = snap.initiative || { entries: [], round: 0, isActive: false };
+    store.setState({ objects: { ...objects, tokens: JSON.parse(JSON.stringify(snap.tokens)), fog: JSON.parse(JSON.stringify(snap.fog)) },
+      initiative: JSON.parse(JSON.stringify(initiative)) });
+  }
+
+  confirm(title, text, action, fn) {
+    const modal = new Modal(this.app);
+    modal.titleEl.setText(title);
+    modal.contentEl.createEl("p", { text });
+    const bar = modal.contentEl.createDiv();
+    bar.style.cssText = "display:flex;gap:8px;justify-content:flex-end";
+    button(bar, "check", action, async () => { modal.close(); await fn(); }).addClass("mod-warning");
+    button(bar, "x", "Cancel", () => modal.close());
+    modal.open();
+  }
+
+  async saveScene(map) {
+    const write = async () => {
+      const store = await this.open(map, false);
+      this.saved[map.scene] = { ...this.snapshot(store), at: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) };
+      await this.app.vault.adapter.write(`${this.manifest.dir}/saved.json`, JSON.stringify(this.saved));
+      this.changed();
+      new Notice(`${map.name}: saved`);
+    };
+    const old = this.saved[map.scene];
+    if (!old) return write();
+    this.confirm(`Save over the ${map.name} map?`, `It replaces the save from ${old.at}.`, "Save", write);
+  }
+
+  // Load and Reset both put a snapshot on the map, and can be undone.
+  restore(map, snap, verb, text) {
+    this.confirm(`${verb} the ${map.name} map?`, `${text} Undo can bring the current state back.`, verb, async () => {
+      const store = await this.open(map, false);
+      const before = this.snapshot(store);
+      this.apply(store, snap);
+      this.record(map, `${verb.toLowerCase()} ${map.name}`, (st) => this.apply(st, before));
+      new Notice(`${map.name}: ${verb === "Load" ? "loaded" : "reset"}`);
+    });
+  }
+
+  loadScene(map) {
+    const snap = this.saved[map.scene];
+    if (!snap) { new Notice(`${map.name}: nothing saved yet`); return; }
+    this.restore(map, snap, "Load", `Creatures, hit points, fog and initiative go back to how they were on ${snap.at}.`);
+  }
+
+  resetScene(map) {
+    const snap = this.start[map.scene];
+    if (!snap) { new Notice(`${map.name}: no starting state`); return; }
+    this.restore(map, snap, "Reset", "Creatures, hit points, fog and initiative go back to the beginning, and spawned creatures are removed. Your save is kept.");
+  }
+
   async spawn(room, s) {
     const store = await this.open(room, false);
     const enc = JSON.parse(await this.app.vault.adapter.read(`${ENC}${s.encounter}.json`));
@@ -455,6 +519,16 @@ class DmPanel extends ItemView {
     for (const m of MAPS) {
       const b = button(maps, "map", m.name, async () => { await p.open(m, true); this.render(); });
       if (m.scene === this.scene) b.addClass("mod-cta");
+    }
+    const here = MAPS.find((m) => m.scene === this.scene);
+    if (here) {
+      const bar = stack();
+      bar.style.marginTop = "6px";
+      const saved = p.saved[here.scene];
+      button(bar, "save", "Save", () => p.saveScene(here), `Save the ${here.name} map as it is now`);
+      button(bar, "folder-open", "Load", () => p.loadScene(here), saved ? `Back to the save from ${saved.at}` : "Nothing saved yet").disabled = !saved;
+      button(bar, "rotate-ccw", "Reset", () => p.resetScene(here), `Back to the beginning of the ${here.name} map`);
+      if (saved) el.createDiv({ text: `Saved ${saved.at}` }).style.cssText = "font-size:var(--font-ui-smaller);color:var(--text-muted);margin-top:4px";
     }
 
     let keys = Object.keys(p.rooms).filter((k) => p.rooms[k].scene === this.scene);

@@ -18,7 +18,7 @@ PATTERNS = [
     ".obsidian/plugins/mortuary-cues/*",
     *[f"{BUILD}/{p}" for p in (
         "README.md", "walk.json", "cue_rooms.py", "atlas/scenes.py", "atlas/build2.py", "atlas/encounters.py",
-        "atlas/validate.py", "atlas/*.mjs", "fogseg/rooms.py", "fogseg/fog2.py", "fogseg/fog2_*.json",
+        "atlas/validate.py", "atlas/*.mjs", "atlas/*.js", "fogseg/rooms.py", "fogseg/fog2.py", "fogseg/fog2_*.json",
         "web/rat_credits.json", "web/dyson/info.json")],
 ]
 PRIVATE = re.compile(r"/pc-[a-z]+\.(png|jpe?g|webp)$|\.thumb\.jpg$")  # players' own art; previews of the maps
