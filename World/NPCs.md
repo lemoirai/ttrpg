@@ -77,6 +77,8 @@ Everyone named in the adventure logs and character threads, grouped by where the
 | **Briecanaraeth "Briecan"** | Near-reformed yugoloth jailer (cambion) and suitor | Tried to bind Kazreena with a cursed gift. Some of his freed petitioners stayed |
 | **Thraxa the Blaze** | Weakened balor, fugitive from the Blood War, suitor | — |
 | **Aethel the Unbound** | Fallen solar, suitor | Killed a fellow solar in anger |
+| **Kendra** | Blind tiefling seer who listens to the Spire's thrum | Sensed something "big and cold" at its heart (Adventure 6) |
+| **Vhallant** | Elven Vecnan archivist and defector | Rescued in the Doomguard vault; debriefed for the Guildmaster only (Adventure 9) |
 | **Miska the Wolf-Spider** | Demon lord | Free; reclaimed his gear from the Doomguard vault and betrayed the Vecnans |
 | **Soraya bint-Nura** | Grand Sultana of the City of Brass, priestess of Agni | Secret peace talks with the djinn |
 | **Jefrain** | Efreet vizier, leader of the Hands Ablaze | Kidnapped Robyn; **publicly disgraced** |

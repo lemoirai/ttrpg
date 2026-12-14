@@ -79,7 +79,7 @@ The crises so far: **food**, then **air**, then the **multiverse unravelling** (
 
 **The big ones**
 - Why did Sigil vanish, and who or what bound everyone to it? Can Sigil be returned to the Spire to stop the unravelling?
-- What does Vecna's cult want with **Vecna's corpse at the Spire**? Where is **Seth**?
+- What does Vecna's cult want with **Vecna's corpse at the Spire**, in the Rilmani city of **Drendadis**? Where is **Seth**?
 - Will the Guild win the **fifteenth charter**? *Still unresolved; the DMs want to wrap it up soon.*
 - **Where is Sigil now?** It planeshifted at the end of Adventure 12.
 
