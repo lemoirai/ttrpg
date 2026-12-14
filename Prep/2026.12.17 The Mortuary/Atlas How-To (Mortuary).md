@@ -114,10 +114,12 @@ In the **DM panel**, pick the map first. Each map has **one save**.
 
 | Button | What it does |
 |---|---|
-| **Save** | Keeps the map as it is now: creatures (position, hit points, hidden or shown), fog and initiative. Asks before replacing an older save |
+| **Save** | Keeps the map as it is now: creatures (position, hit points, hidden or shown), fog, initiative and zoom. Asks before replacing an older save |
 | **Load** | Goes back to that save |
 | **Reset** | Goes back to the beginning, and removes spawned creatures. Your save is kept |
 
-**Undo** reverses a Load or a Reset. Pins, drawings and your zoom are left alone.
+**Undo** reverses a Load or a Reset. Pins and drawings are left alone.
+
+**Zoom:** each map remembers where you left it, also after restarting Obsidian. Reset doesn't move your view.
 
 *Art and map credits: `atlas-vtt/assets/mortuary/CREDITS.md`. Maps by Dyson Logos (free for personal use).*

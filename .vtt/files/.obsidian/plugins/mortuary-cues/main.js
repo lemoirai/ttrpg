@@ -40,6 +40,14 @@ function parseTables(md) {
   }).filter(Boolean);
 }
 const TOOLKIT = "Vecna's Reach - DM Toolkit";
+// Atlas keeps zoom only per open tab, in memory; these read and set the live map view
+const viewportOf = (leaf) => leaf?.view?._serviceManager?.rendererService?.getViewport?.() || null;
+const readView = (vp) => ({ x: Math.round(vp.center.x), y: Math.round(vp.center.y), scale: Math.round(vp.scale.x * 10000) / 10000 });
+function setView(vp, view) {
+  vp.setZoom(view.scale);
+  vp.moveCenter(view.x, view.y);
+  for (const e of ["zoomed", "moved"]) vp.emit(e, { viewport: vp, type: "wheel" });
+}
 const plain = (t) => t.replace(/\*\*|\*|`/g, "").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1");
 
 // cranium-rat factions: each can act as one mind when the DM switches Hivemind on
@@ -69,6 +77,9 @@ module.exports = class MortuaryCues extends Plugin {
     const read = async (name) => JSON.parse(await this.app.vault.adapter.read(`${this.manifest.dir}/${name}`).catch(() => "{}"));
     this.start = await read("start.json");
     this.saved = await read("saved.json");
+    this.views = await read("views.json");
+    this.seen = new WeakMap();
+    this.registerInterval(window.setInterval(() => this.trackViews(), 500));
     this.settings = Object.assign({ hivemind: false }, await this.loadData());
     this.history = [];
     this.results = [];
@@ -386,10 +397,34 @@ module.exports = class MortuaryCues extends Plugin {
     new Notice({ start: "Combat started", end: "Combat ended", clear: "Initiative cleared" }[what]);
   }
 
-  // Creatures (with HP and position), fog and initiative of the open map.
+  // Remember each map's zoom and position, and put it back when that map is opened again.
+  async trackViews() {
+    let dirty = false;
+    for (const leaf of this.app.workspace.getLeavesOfType("atlas-vtt")) {
+      const s = leaf.view?.store?.getState(), vp = viewportOf(leaf);
+      // a hidden tab has no size, so what it reports isn't a view the DM chose
+      if (!s?.mapPath || !s.mapLoaded || s.mapLoading || !vp || !leaf.view.containerEl.offsetParent) continue;
+      let seen = this.seen.get(leaf);
+      if (seen?.path !== s.mapPath) { this.seen.set(leaf, (seen = { path: s.mapPath, ticks: 0, sample: null })); }
+      seen.ticks++;
+      if (seen.ticks < 3) continue; // let Atlas finish placing the map
+      if (seen.ticks === 3 && this.views[s.mapPath]) { setView(vp, this.views[s.mapPath]); continue; }
+      // store the previous reading: it was taken while this map was certainly the one on screen
+      if (seen.sample && JSON.stringify(seen.sample) !== JSON.stringify(this.views[s.mapPath])) { this.views[s.mapPath] = seen.sample; dirty = true; }
+      seen.sample = readView(vp);
+    }
+    if (dirty) await this.app.vault.adapter.write(`${this.manifest.dir}/views.json`, JSON.stringify(this.views));
+  }
+
+  leafOf(store) {
+    return this.app.workspace.getLeavesOfType("atlas-vtt").find((l) => l.view.store === store);
+  }
+
+  // Creatures (with HP and position), fog, initiative and view of the open map.
   snapshot(store) {
     const s = store.getState();
-    return JSON.parse(JSON.stringify({ tokens: s.objects.tokens, fog: s.objects.fog, initiative: s.initiative }));
+    const vp = viewportOf(this.leafOf(store));
+    return JSON.parse(JSON.stringify({ tokens: s.objects.tokens, fog: s.objects.fog, initiative: s.initiative, ...(vp ? { view: readView(vp) } : {}) }));
   }
 
   apply(store, snap) {
@@ -397,6 +432,8 @@ module.exports = class MortuaryCues extends Plugin {
     const initiative = snap.initiative || { entries: [], round: 0, isActive: false };
     store.setState({ objects: { ...objects, tokens: JSON.parse(JSON.stringify(snap.tokens)), fog: JSON.parse(JSON.stringify(snap.fog)) },
       initiative: JSON.parse(JSON.stringify(initiative)) });
+    const vp = viewportOf(this.leafOf(store));
+    if (snap.view && vp) setView(vp, snap.view);
   }
 
   confirm(title, text, action, fn) {
@@ -437,7 +474,7 @@ module.exports = class MortuaryCues extends Plugin {
   loadScene(map) {
     const snap = this.saved[map.scene];
     if (!snap) { new Notice(`${map.name}: nothing saved yet`); return; }
-    this.restore(map, snap, "Load", `Creatures, hit points, fog and initiative go back to how they were on ${snap.at}.`);
+    this.restore(map, snap, "Load", `Creatures, hit points, fog, initiative and zoom go back to how they were on ${snap.at}.`);
   }
 
   resetScene(map) {
