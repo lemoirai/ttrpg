@@ -1,6 +1,8 @@
 // Mortuary cues: buttons in DM notes that drive Atlas VTT scenes.
 // Uses Atlas's internal store (tested on 0.22.1); an Atlas update may break it.
-const { Plugin, Notice, TFile } = require("obsidian");
+const { Plugin, Notice, TFile, ItemView, MarkdownRenderChild, setIcon } = require("obsidian");
+const PANEL = "mortuary-dm-panel";
+const TABLES = "ttrpg-sync/ttrpg-sync/Excluded/Mortuary (17 Dec)/The Mortuary - Roll Tables.md";
 const ENC = "atlas-vtt/collections/Default/encounters/Mortuary/encounter-mortuary-";
 const GRID = 75;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -13,6 +15,30 @@ const CREATURE = {
   "conflicted-rat": [1, 2], "remembering-scout": [1, 2], "swarm-cranium-rats": [76, 2],
 };
 const HOSTILE = ["plague-zombie", "plague-ogre-zombie", "plague-spreader", "brother-teth", "vecnan-cultist", "hive-rat", "swarm-cranium-rats"];
+function button(parent, icon, label, fn, tip) {
+  const b = parent.createEl("button");
+  b.style.cssText = "display:inline-flex;align-items:center;gap:5px";
+  setIcon(b.createSpan(), icon);
+  const text = b.createSpan({ text: label });
+  if (tip) b.title = tip;
+  b.addEventListener("click", async () => {
+    try { await fn(); } catch (e) { console.error(e); new Notice(`Mortuary cues: ${e.message}`); }
+  });
+  b.setLabel = (t) => text.setText(t);
+  return b;
+}
+// every "## Title" followed by a markdown table with a die column
+function parseTables(md) {
+  return md.split(/^## /m).slice(1).map((part) => {
+    const lines = part.split("\n");
+    const cells = (l) => l.replace(/^\||\|\s*$/g, "").split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
+    const rows = lines.filter((l) => l.startsWith("|")).map(cells);
+    if (rows.length < 3 || !/^d\d+$/.test(rows[0][0])) return null;
+    return { title: lines[0].replace(/\s*\(.*$/, "").trim(), head: rows[0].slice(1), rows: rows.slice(2) };
+  }).filter(Boolean);
+}
+const plain = (t) => t.replace(/\*\*|\*|`/g, "").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1");
+
 // cranium-rat factions: each can act as one mind when the DM switches Hivemind on
 const FACTION = { "hive-rat": "Hive", "swarm-cranium-rats": "Hive", "subject-c-rat": "Freed", "conflicted-rat": "Conflicted", "remembering-scout": "Remembering" };
 const ALLIES = ["subject-c-rat", "conflicted-rat", "remembering-scout"];
@@ -37,48 +63,127 @@ module.exports = class MortuaryCues extends Plugin {
   async onload() {
     this.rooms = JSON.parse(await this.app.vault.adapter.read(`${this.manifest.dir}/rooms.json`));
     this.settings = Object.assign({ hivemind: false }, await this.loadData());
-    this.hiveButtons = new Set();
-    const hiveLabel = () => `Hivemind: ${this.settings.hivemind ? "ON" : "off"}`;
-    this.registerMarkdownCodeBlockProcessor("mortuary", (src, el) => {
+    this.history = [];
+    this.results = [];
+    this.watchers = new Set();
+    this.registerView(PANEL, (leaf) => new DmPanel(leaf, this));
+    this.addRibbonIcon("swords", "Mortuary DM panel", () => this.showPanel());
+    this.addCommand({ id: "open-panel", name: "Open DM panel", callback: () => this.showPanel() });
+    this.registerEvent(this.app.workspace.on("layout-change", () => this.mapButtons()));
+    this.registerEvent(this.app.workspace.on("active-leaf-change", () => this.mapButtons()));
+    this.registerInterval(window.setInterval(() => this.mapButtons(), 1500));
+    this.app.workspace.onLayoutReady(() => this.mapButtons());
+    this.register(() => document.querySelectorAll(".mortuary-map-button").forEach((b) => b.remove()));
+    this.registerMarkdownCodeBlockProcessor("mortuary", (src, el, ctx) => {
       const keys = ((src.match(/rooms?:\s*(.+)/) || [])[1] || "").split(",").map((k) => k.trim()).filter(Boolean);
       const unknown = keys.filter((k) => !this.rooms[k]);
       if (!keys.length || unknown.length) { el.createEl("p", { text: `Mortuary cues: unknown room "${unknown.join(", ")}"` }); return; }
-      const row = (title) => {
-        const bar = el.createDiv();
-        bar.style.cssText = "display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px";
-        const name = bar.createEl("strong", { text: title });
-        name.style.cssText = "min-width:9em";
-        return bar;
-      };
-      const add = (bar, label, fn) => bar.createEl("button", { text: label }).addEventListener("click", async () => {
-        try { await fn(); } catch (e) { console.error(e); new Notice(`Mortuary cues: ${e.message}`); }
-      });
-      const first = this.rooms[keys[0]];
-      const fight = row("Fight");
-      add(fight, "Add party", () => this.party(first));
-      const hive = fight.createEl("button", { text: hiveLabel() });
-      hive.title = "On: rats of the same faction share one initiative roll";
-      this.hiveButtons.add(hive);
-      hive.addEventListener("click", async () => {
-        this.settings.hivemind = !this.settings.hivemind;
-        await this.saveData(this.settings);
-        for (const b of this.hiveButtons) b.setText(hiveLabel());
-        new Notice(this.settings.hivemind ? "Hivemind on: each rat faction added from now shares one roll" : "Hivemind off: rats roll separately");
-      });
-      add(fight, "Start combat", () => this.combat(first, true));
-      add(fight, "Clear initiative", () => this.combat(first, false));
-      for (const key of keys) {
-        const room = this.rooms[key], bar = row(room.name);
-        add(bar, "Open", () => this.open(room, true));
-        add(bar, "Reveal", () => this.fog(room, true));
-        add(bar, "Fog", () => this.fog(room, false));
-        add(bar, "Show", () => this.creatures(room, false));
-        add(bar, "Hide", () => this.creatures(room, true));
-        add(bar, "Initiative", () => this.initiative(room));
-        add(bar, "Rat allies", () => this.initiative(room, ALLIES));
-        for (const s of room.spawns) add(bar, `+ ${s.label}`, () => this.spawn(room, s));
-      }
+      const child = new MarkdownRenderChild(el);
+      ctx.addChild(child);
+      const bar = this.row(el, "Fight");
+      this.live(child, this.undoButton(bar));
+      this.live(child, this.fightRow(bar, this.rooms[keys[0]]));
+      for (const key of keys) this.roomRow(this.row(el, this.rooms[key].name), this.rooms[key]);
     });
+  }
+
+  row(el, title) {
+    const bar = el.createDiv();
+    bar.style.cssText = "display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px";
+    if (title) bar.createEl("strong", { text: title }).style.cssText = "min-width:9em";
+    return bar;
+  }
+
+  // Repaint a note's button for as long as its block exists.
+  live(child, paint) {
+    this.watchers.add(paint);
+    child.register(() => this.watchers.delete(paint));
+  }
+
+  changed() { for (const paint of [...this.watchers]) paint(); }
+
+  // Returns a function that brings the button's label up to date.
+  undoButton(parent) {
+    const b = button(parent, "undo-2", "Undo", () => this.undo());
+    const paint = () => {
+      const last = this.history[this.history.length - 1];
+      b.setLabel(last ? `Undo: ${last.label}` : "Nothing to undo");
+      b.disabled = !last;
+    };
+    paint();
+    return paint;
+  }
+
+  fightRow(bar, room) {
+    button(bar, "user-plus", "Add party", () => this.party(room));
+    const label = () => `Hivemind: ${this.settings.hivemind ? "ON" : "off"}`;
+    const hive = button(bar, "brain", label(), async () => {
+      this.settings.hivemind = !this.settings.hivemind;
+      await this.saveData(this.settings);
+      this.changed();
+      new Notice(this.settings.hivemind ? "Hivemind on: each rat faction added from now shares one roll" : "Hivemind off: rats roll separately");
+    }, "On: rats of the same faction share one initiative roll");
+    button(bar, "play", "Start combat", () => this.combat(room, "start"));
+    button(bar, "square", "End combat", () => this.combat(room, "end"), "Stops the turn order, keeps the list");
+    button(bar, "trash-2", "Clear initiative", () => this.combat(room, "clear"), "Empties the list");
+    return () => hive.setLabel(label());
+  }
+
+  roomRow(bar, room) {
+    button(bar, "map", "Open map", () => this.open(room, true));
+    button(bar, "eye", "Reveal room", () => this.fog(room, true));
+    button(bar, "cloud-fog", "Cover room", () => this.fog(room, false));
+    button(bar, "users", "Show creatures", () => this.creatures(room, false));
+    button(bar, "eye-off", "Hide creatures", () => this.creatures(room, true));
+    button(bar, "swords", "Roll initiative", () => this.initiative(room));
+    button(bar, "rat", "Add rat allies", () => this.initiative(room, ALLIES));
+    for (const sp of room.spawns) button(bar, "circle-plus", `Spawn ${sp.label}`, () => this.spawn(room, sp), "Arrives hidden");
+  }
+
+  mapButtons() {
+    for (const leaf of this.app.workspace.getLeavesOfType("atlas-vtt")) {
+      const el = leaf.view.containerEl;
+      if (el.querySelector(".mortuary-map-button")) continue;
+      const b = button(el, "swords", "DM panel", () => this.showPanel(), "Rooms, fights, tables and undo");
+      b.addClass("mortuary-map-button");
+      el.style.position = "relative";
+      b.style.cssText += ";position:absolute;top:8px;right:12px;z-index:50";
+    }
+  }
+
+  async showPanel() {
+    const ws = this.app.workspace;
+    let leaf = ws.getLeavesOfType(PANEL)[0];
+    if (!leaf) { leaf = ws.getRightLeaf(false); await leaf.setViewState({ type: PANEL, active: true }); }
+    ws.revealLeaf(leaf);
+  }
+
+  // Remember how to reverse an action on the scene it happened on.
+  record(room, label, revert) {
+    this.history.push({ scene: room.scene, label: `${label}`, revert });
+    if (this.history.length > 40) this.history.shift();
+    this.changed();
+  }
+
+  async undo() {
+    const last = this.history.pop();
+    if (!last) return;
+    this.changed();
+    try {
+      const store = await this.open({ scene: last.scene }, false);
+      await last.revert(store);
+    } catch (e) { this.history.push(last); this.changed(); throw e; }
+    new Notice(`Undone: ${last.label}`);
+  }
+
+  async rollTable(title) {
+    const table = parseTables(await this.app.vault.adapter.read(TABLES)).find((t) => t.title === title);
+    if (!table) throw new Error(`table "${title}" not found`);
+    const n = die(table.rows.length), row = table.rows[n - 1];
+    const text = row.slice(1).map((c, i) => (table.head.length > 1 ? `${table.head[i]}: ${plain(c)}` : plain(c))).join("\n");
+    this.results.unshift({ title, n, text });
+    this.results.length = Math.min(this.results.length, 6);
+    this.changed();
   }
 
   // Returns the Atlas store with the room's scene loaded. Stays on the note unless `focus`.
@@ -101,8 +206,16 @@ module.exports = class MortuaryCues extends Plugin {
 
   async fog(room, reveal) {
     const store = await this.open(room, false);
+    const before = new Set(Object.keys(store.getState().objects.fog));
     store.getState().addFogOperation({ id: `fog_cue_${Date.now()}`, kind: "fog", timestamp: Date.now(), type: "lasso", isErasing: reveal, points: room.polygon.map((p) => ({ ...p })) });
-    new Notice(`${room.name}: ${reveal ? "revealed to players" : "fogged"}`);
+    const made = Object.keys(store.getState().objects.fog).filter((id) => !before.has(id));
+    this.record(room, `${reveal ? "reveal" : "cover"} ${room.name}`, (st) => {
+      // Atlas's removeObjects skips fog patches, so take them out of the list
+      const objects = st.getState().objects, left = { ...objects.fog };
+      for (const id of made) delete left[id];
+      st.setState({ objects: { ...objects, fog: left } });
+    });
+    new Notice(`${room.name}: ${reveal ? "revealed to players" : "covered"}`);
   }
 
   inRoom(store, room) {
@@ -112,10 +225,14 @@ module.exports = class MortuaryCues extends Plugin {
   async creatures(room, hide) {
     const store = await this.open(room, false);
     // PCs, Orvan, the sealed specimen and conditional creatures are left alone
-    const ids = this.inRoom(store, room)
+    const changes = this.inRoom(store, room)
       .filter((t) => !t.playerCharacter && !["clerk-orvan", "remembering-scout"].includes(kind(t)) && !/sealed|only if/i.test(t.name))
-      .map((t) => t.id);
+      .filter((t) => !!t.isHidden !== hide);
+    if (!changes.length) { new Notice(`${room.name}: nothing to ${hide ? "hide" : "show"}`); return; }
+    const ids = changes.map((t) => t.id);
     store.getState().updateTokens(ids.map((id) => ({ id, changes: { isHidden: hide } })));
+    this.record(room, `${hide ? "hide" : "show"} ${ids.length} in ${room.name}`,
+      (st) => st.getState().updateTokens(ids.filter((id) => st.getState().objects.tokens[id]).map((id) => ({ id, changes: { isHidden: !hide } }))));
     new Notice(`${room.name}: ${ids.length} creature(s) ${hide ? "hidden" : "shown"}`);
   }
 
@@ -133,7 +250,7 @@ module.exports = class MortuaryCues extends Plugin {
     const fresh = this.inRoom(store, room).filter((t) => kinds.includes(kind(t)) && !t.isHidden && !tracked.has(t.id) && !(t.resources?.hp && t.resources.hp.current <= 0));
     if (!fresh.length) { new Notice(`${room.name}: nothing new to add (press Show first)`); return; }
     const faction = (t) => (this.settings.hivemind ? FACTION[kind(t)] : undefined);
-    const shared = {}, rolls = {};
+    const shared = {}, rolls = {}, added = [];
     for (const e of S().initiative.entries) {
       const t = S().objects.tokens[e.tokenId];
       if (t && !e.awaitingInitiative && faction(t)) shared[faction(t)] = e.initiative;
@@ -149,8 +266,10 @@ module.exports = class MortuaryCues extends Plugin {
       }
       const id = S().addToInitiative(this.entry(t, mod));
       S().updateInitiativeEntry(id, { initiative: total, awaitingInitiative: false });
+      added.push(id);
     }
     S().setInitiativeTrackerOpen(true);
+    this.record(room, `initiative for ${room.name} (${added.length})`, (st) => added.forEach((id) => st.getState().removeFromInitiative(id)));
     new Notice(`${room.name}: ${fresh.length} added\n${Object.entries(rolls).map(([type, r]) => `${type}: ${r.join(", ")}`).join("\n")}`, 10000);
   }
 
@@ -162,17 +281,22 @@ module.exports = class MortuaryCues extends Plugin {
     const pcs = Object.values(S().objects.tokens).filter((t) => t.playerCharacter);
     if (!pcs.length) { new Notice("No PC tokens on this scene. Drag them in from the scene browser's Players tab."); return; }
     const fresh = pcs.filter((t) => !tracked.has(t.id));
-    for (const t of fresh) S().addToInitiative(this.entry(t, 0));
+    const added = fresh.map((t) => S().addToInitiative(this.entry(t, 0)));
+    if (added.length) this.record(room, `add party (${added.length})`, (st) => added.forEach((id) => st.getState().removeFromInitiative(id)));
     S().setInitiativeTrackerOpen(true);
     new Notice(`Party: ${fresh.length} added. Type in the players' rolls.`);
   }
 
-  async combat(room, start) {
+  async combat(room, what) {
     const ws = this.app.workspace;
     const store = ws.getLeavesOfType("atlas-vtt")[0]?.view?.store || (await this.open(room, false));
-    if (start) { store.getState().startCombat(); store.getState().setInitiativeTrackerOpen(true); }
+    const was = JSON.parse(JSON.stringify(store.getState().initiative));
+    if (what === "start") { store.getState().startCombat(); store.getState().setInitiativeTrackerOpen(true); }
+    else if (what === "end") store.getState().endCombat();
     else store.getState().resetInitiative();
-    new Notice(start ? "Combat started" : "Initiative cleared");
+    this.record({ scene: store.getState().mapPath }, `${what} ${what === "clear" ? "initiative" : "combat"}`,
+      (st) => { st.setState({ initiative: was }); st.getState().setInitiativeTrackerOpen(true); });
+    new Notice({ start: "Combat started", end: "Combat ended", clear: "Initiative cleared" }[what]);
   }
 
   async spawn(room, s) {
@@ -202,7 +326,69 @@ module.exports = class MortuaryCues extends Plugin {
       return { kind: "character", x, y, imagePath: t.imagePath, name: t.name, assetId: t.id, size, showRing: true, isHidden: true,
         statblockPath: t.statblockPath, ...(max ? { resources: { hp: { current: max, max } } } : {}) };
     });
+    const before = new Set(Object.keys(store.getState().objects.tokens));
     store.getState().addTokens(tokens);
+    const made = Object.keys(store.getState().objects.tokens).filter((id) => !before.has(id));
+    this.record(room, `spawn ${s.label} in ${room.name}`, (st) => {
+      st.getState().initiative.entries.filter((e) => made.includes(e.tokenId)).forEach((e) => st.getState().removeFromInitiative(e.id));
+      st.getState().removeObjects(made);
+    });
     new Notice(`${room.name}: ${tokens.length} spawned, hidden (press Show)`);
   }
 };
+
+class DmPanel extends ItemView {
+  constructor(leaf, plugin) { super(leaf); this.plugin = plugin; this.roomKey = null; this.scene = null; }
+  getViewType() { return PANEL; }
+  getDisplayText() { return "DM panel"; }
+  getIcon() { return "swords"; }
+
+  async onOpen() {
+    this.tables = parseTables(await this.app.vault.adapter.read(TABLES).catch(() => ""));
+    this.paint = () => this.render();
+    this.plugin.watchers.add(this.paint);
+    this.registerInterval(window.setInterval(() => { if (this.currentScene() !== this.scene) this.render(); }, 1000));
+    this.render();
+  }
+  async onClose() { this.plugin.watchers.delete(this.paint); }
+
+  currentScene() {
+    return this.app.workspace.getLeavesOfType("atlas-vtt")[0]?.view?.store?.getState().mapPath || null;
+  }
+
+  render() {
+    const p = this.plugin, el = this.contentEl, top = el.scrollTop;
+    el.empty();
+    this.scene = this.currentScene();
+    const head = (t) => el.createEl("h6", { text: t }).style.cssText = "margin:14px 0 6px";
+    const stack = () => { const d = el.createDiv(); d.style.cssText = "display:flex;flex-wrap:wrap;gap:4px"; return d; };
+
+    p.undoButton(stack());
+
+    let keys = Object.keys(p.rooms).filter((k) => p.rooms[k].scene === this.scene);
+    if (!keys.length) keys = Object.keys(p.rooms);
+    if (!keys.includes(this.roomKey)) this.roomKey = keys[0];
+    head("Room");
+    const pick = el.createEl("select", { cls: "dropdown" });
+    pick.style.cssText = "width:100%;margin-bottom:6px";
+    for (const k of keys) pick.createEl("option", { text: p.rooms[k].name, value: k });
+    pick.value = this.roomKey;
+    pick.addEventListener("change", () => { this.roomKey = pick.value; this.render(); });
+    const room = p.rooms[this.roomKey];
+    p.roomRow(stack(), room);
+
+    head("Fight");
+    p.fightRow(stack(), room);
+
+    head("Roll tables");
+    const tables = stack();
+    for (const t of this.tables) button(tables, "dices", t.title, () => p.rollTable(t.title));
+    for (const [i, r] of p.results.entries()) {
+      const card = el.createDiv();
+      card.style.cssText = `margin-top:8px;padding:8px;border:1px solid var(--background-modifier-border);border-radius:6px;white-space:pre-wrap;user-select:text;opacity:${i ? 0.6 : 1}`;
+      card.createEl("strong", { text: `${r.title}: ${r.n}` });
+      card.createDiv({ text: r.text });
+    }
+    el.scrollTop = top;
+  }
+}

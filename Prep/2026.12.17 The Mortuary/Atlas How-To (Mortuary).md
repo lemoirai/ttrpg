@@ -81,23 +81,27 @@ The numbered and lettered circles are **GM-only**. **Click one** to open its sec
 | ↓ | Stairs between floor and crypt |
 
 ## Buttons in the prep
-Each area of the prep has a button block (in reading view). The sewers' block is a folded **Sewer controls** box after area 6. You can stay on the note; drag the map tab beside it to watch.
+The same buttons are in two places: the **DM panel** beside the map, and a block under each area of the prep (reading view; the sewers' block is a folded **Sewer controls** box after area 6).
+
+**Open the panel:** **DM panel** at the top right of the map, or the crossed-swords ribbon icon. Pick the room from the list; it shows the rooms of the map you have open. It also has the roll tables. Keep it off any screen your players see.
 
 | Button | What it does |
 |---|---|
-| **Open** | Brings up that room's scene |
-| **Reveal** / **Fog** | Opens or re-covers the room for players |
-| **Show** / **Hide** | The room's creatures (not the party, Orvan, the sealed specimen, the scout or the cruelty-only swarm) |
-| **Initiative** | Adds the room's **shown** enemies and rolls for them: every creature rolls its own d20 plus DEX. The notice shows the totals |
+| **Undo: …** | Reverses the last button action and names it first. Press again to go further back |
+| **Open map** | Brings up that room's scene |
+| **Reveal room** / **Cover room** | Opens or re-covers the room for players |
+| **Show creatures** / **Hide creatures** | The room's creatures (not the party, Orvan, the sealed specimen, the scout or the cruelty-only swarm) |
+| **Roll initiative** | Adds the room's **shown** enemies; each rolls its own d20 plus DEX |
+| **Add rat allies** | Adds shown freed, conflicted or Remembering rats, for when they fight |
+| **Spawn …** | Adds that group to the room, **hidden** |
 | **Add party** | Adds the PCs with no number: type in what the players roll |
-| **Start combat** / **Clear initiative** | Runs or empties the tracker (Clear removes everyone) |
-| **+ …** | Spawns that group in the room, **hidden**. Press Show, then Initiative |
+| **Hivemind** | On: rats of one faction added from then on share a roll. Stays as you left it |
+| **Start combat** / **End combat** / **Clear initiative** | Starts the turn order, stops it, or empties the list |
 
-- **A fight:** Show → Initiative → Add party → type their rolls → Start combat.
-- Reinforcements mid-fight: spawn, Show, Initiative.
-- **Hivemind** (in the Fight row, off to start): switch it on when rats act as one mind. Rats of the same faction added from then on share one roll (the Hive's rats and swarm, the freed, the conflicted, the Remembering). It stays as you left it.
-- **Rat allies** adds the room's shown freed, conflicted or Remembering rats, for when they fight.
-- Pressing **+** twice spawns twice. Delete extras with **right-click → Delete**.
+- **A fight:** Show creatures → Roll initiative → Add party → type their rolls → Start combat.
+- **Undo only covers these buttons.** For things you did by hand, use Atlas's own undo arrow or right-click the token. It forgets its history if Obsidian restarts.
+- Undoing **End combat** or **Clear initiative** brings the list back.
+- Pressing **Spawn** twice spawns twice: press Undo.
 - Made by the local plugin **Mortuary cues** (Settings → Community plugins). It relies on Atlas 0.22.1's internals, so **don't update Atlas before the session**. If a button fails, the manual steps above still work.
 
 ## Reset a scene
