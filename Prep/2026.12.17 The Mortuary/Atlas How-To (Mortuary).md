@@ -135,7 +135,7 @@ In the DM panel, press **Sound** to turn it on (it starts off). Then:
 - Each map plays its own background: rain (Mortuary), cave (Ossuary and Sewers).
 - Effects fire on their own: revealing some rooms, showing or spawning creatures, and springing traps. The bell plays for the second Dead Rise wave.
 - The buttons under **Sound** play this map's effects by hand. **Stop all** silences everything.
-- Played by **DnDJay Soundboard**, which has a loadout for each map (Mortuary, Ossuary, Sewers) with volume sliders.
+- Played by **DnDJay Soundboard**, which has a loadout for each map (Mortuary, Ossuary, Sewers) with volume sliders. Its loadout switches with the map.
 
 Sound credits: `atlas-vtt/assets/mortuary/sounds/effects/CREDITS.md`.
 

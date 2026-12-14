@@ -501,6 +501,17 @@ module.exports = class MortuaryCues extends Plugin {
     if (name && this.soundFile(name)) await this.play(name);
   }
 
+  // Show the open map's loadout on DnDJay's soundboard, unless another game's loadout is picked.
+  loadout(scene) {
+    const dj = this.app.plugins.plugins.dndjay;
+    const id = "mortuary-" + scene.split("/").pop().replace(/\.atlasmap$/, "");
+    const active = dj?.data.activeLoadoutId;
+    if (!dj || active === id || !(active === "default" || active.startsWith("mortuary-"))) return;
+    if (!dj.data.loadouts.some((l) => l.id === id)) return;
+    dj.setActiveLoadout(id);
+    dj.refreshViews();
+  }
+
   // The open map's looping background on DnDJay's Ambience channel.
   async ambience(scene) {
     const dj = this.app.plugins.plugins.dndjay;
@@ -538,7 +549,7 @@ module.exports = class MortuaryCues extends Plugin {
       // a hidden tab has no size, so what it reports isn't a view the DM chose
       if (!s?.mapPath || !s.mapLoaded || s.mapLoading || !vp || !leaf.view.containerEl.offsetParent) continue;
       let seen = this.seen.get(leaf);
-      if (seen?.path !== s.mapPath) { this.seen.set(leaf, (seen = { path: s.mapPath, ticks: 0, sample: null })); this.ambience(s.mapPath).catch(console.error); }
+      if (seen?.path !== s.mapPath) { this.seen.set(leaf, (seen = { path: s.mapPath, ticks: 0, sample: null })); this.loadout(s.mapPath); this.ambience(s.mapPath).catch(console.error); }
       seen.ticks++;
       // apply at once, and again shortly after in case Atlas placed the map later
       if (this.views[s.mapPath] && (seen.ticks === 1 || seen.ticks === 4)) { setView(vp, this.views[s.mapPath]); continue; }
