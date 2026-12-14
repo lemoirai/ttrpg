@@ -21,7 +21,7 @@ PATTERNS = [
         "atlas/validate.py", "atlas/*.mjs", "fogseg/rooms.py", "fogseg/fog2.py", "fogseg/fog2_*.json",
         "web/rat_credits.json", "web/dyson/info.json")],
 ]
-PRIVATE = re.compile(r"/pc-[a-z]+\.(png|jpe?g|webp)$")  # players' own art
+PRIVATE = re.compile(r"/pc-[a-z]+\.(png|jpe?g|webp)$|\.thumb\.jpg$")  # players' own art; previews of the maps
 
 
 def scrub(text, vault):
