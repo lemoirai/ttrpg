@@ -23,8 +23,10 @@ We have roughly **seven sessions left** (the halfway check-in came after Adventu
 - **Miska the Wolf-Spider** is loose after betraying the Vecnans in the [Doomguard vault](Adventures/2026.03.23%20Doomguard%20Vault.md).
 
 ### Character goals
-- **Gwyneth:** the Knights of Peng, the Penguin Empire that once ruled the Beastlands. She meets a penguin.
+- **Gwyneth:** wrap up the Knights of Peng (the Penguin Empire that once ruled the Beastlands) and meet a penguin.
 - **Lash** puts on a concert.
+
+### Personal threads (from the characters' own stories)
 - **Herra:** justice for Jana, murdered by casters bearing Vecna's hand-and-eye mark.
 
 ### Already crossed off
