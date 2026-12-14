@@ -26,8 +26,6 @@ We have roughly **seven sessions left** (the halfway check-in came after Adventu
 - **Gwyneth:** wrap up the Knights of Peng (the Penguin Empire that once ruled the Beastlands) and meet a penguin.
 - **Lash** puts on a concert.
 
-### Personal threads (from the characters' own stories)
-- **Herra:** justice for Jana, murdered by casters bearing Vecna's hand-and-eye mark.
 
 ### Already crossed off
 Cure the disease in the city · Deal with the Lady of Glass · Mote meets the Raven Queen · Free the djinn ships ([Portal Crash](Adventures/Adventure%2017%20-%20The%20Shadowfell%20Shipyard.md)) · Herra grapples a huge dragon
