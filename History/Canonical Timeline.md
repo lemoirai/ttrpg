@@ -207,3 +207,43 @@ After keeping the establishment of a fifteenth faction in bureaucratic hell for 
 Everyone located in Sigil at the time of its disappearance becomes bound to it. Anyone who attempts to leave the city finds themselves returned to it shortly after leaving (usually a matter of hours). Visitors are similarly returned to from whence they came shortly after arriving. 
 
 All known portals in the city have also ceased their normal functioning, and instead different portals have begun appearing to replace them. The Planewalker’s Guild steps in as a neutral party to explore and catalogue the new portals for potential resources and information about the city’s predicament, in exchange for consideration with their application to become the fifteenth faction.
+
+---
+
+## The Campaign: 237 YFHR
+*Added 13 Dec 2026 from the adventure logs and DM interviews. In-world dates after 9 Spar are approximate.*
+
+### The Guild Splits into Houses
+**Date:** 237 YFHR (Spar, ~2nd week)
+
+After the Lady of Pain is seen in the Market Ward and Lu's keys are recovered, **Guildmaster Sapphire Annie** splits the Planewalker's Guild excursion teams into insulated **Houses**. The party's House is based at the Brewery, under Naiobe.
+
+### Vecna's Corpse at the Spire
+**Date:** 237 YFHR
+
+Planewalkers confirm that the Outlands are unravelling without Sigil atop the Spire, and that **Vecna's dead body lies hidden at the Spire's base**.
+
+### Miska Unbound
+**Date:** 237 YFHR
+
+Helped by the Cult of Vecna, **Miska the Wolf-Spider** raids a Doomguard vault in Pandemonium, reclaims his gear and turns on his Vecnan allies.
+
+### The Plague of Sigil
+**Date:** 237 YFHR
+
+The Cult of Vecna bombards Sigil with **plague zombies**, after saboteurs destroy the Harmonium watchtowers in the Outer Sigil wilds. The plague is later contained (by Adventure 17). The cure reportedly needed Rain's holy water and a captured plague spreader [?].
+
+### Sigil Planeshifts
+**Date:** 237 YFHR
+
+At the end of the Cult's siege, Sigil **planeshifts** out of its hiding place in Flatland. Its new location is unknown.
+
+### The Raven Queen Made Whole
+**Date:** 237 YFHR (its effects reach back ~30,000 BFHR)
+
+Planewalkers sent into the distant past protect the elven queen's ritual to warn Corellon of Lolth's betrayal. **History changes** (played at the table, so canon): the Raven Queen rises more wholly made and more powerful, unites the shadar-kai and **pledges them to Sigil**. Lolth still curses her into the Shadowfell. The planewalkers then destroy the Nightvale Specter and a lesser death dragon. *This amends "Rise of the Raven Queen" above.*
+
+### The Fall of the Shadow Shipyard
+**Date:** 237 YFHR
+
+Planewalkers bring down the Cult of Vecna's stolen Shadovar enclave in the Shadowfell. The Cult's captured djinn fleet is destroyed and the bound djinn are freed.
