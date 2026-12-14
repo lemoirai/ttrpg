@@ -1,0 +1,106 @@
+*Every step here was tried in this vault on 13 Dec 2026 (Atlas 0.22.1). The prep links here the first time each one comes up. Toolbar icons, left to right along the bottom of the map: ✋ Move · ☁ Fog · ✏ Draw · 📏 Measure · 💡 Light · 📍 Pins · … · 🪙 Loot and tables · 🖼 Images · ⌘ Command palette · 👁 GM / player view.*
+
+## Open the scenes
+- **Ctrl+P → "Atlas VTT: Open scene browser" → Scenes → Mortuary** folder, then double-click a scene. A scene never opened shows a blank map icon instead of a preview; it is still there.
+- Or, in the file tree: `atlas-vtt/collections/Default/scenes/Mortuary/` → `1-mortuary`, `2-ossuary`, `3-sewers`.
+- Open scenes sit as **tabs along the top of the map**. Click **+** to open another.
+
+| Scene | Map | Starts with |
+|---|---|---|
+| 1 The Mortuary | Cinereous Basilica (church above, crypt below) | Party on the front steps (NE); only the steps revealed |
+| 2 Drains and Ossuary | Ossuary of Whispers | Everything fogged |
+| 3 The Hive's Sewers | Imperial Sewers | Party at the street manhole; only that end revealed |
+
+## Reveal a room (fog of war)
+The fog is one solid sheet: players see black. Each map is divided into **rooms** along its walls (doors split rooms), so you reveal one room at a time.
+1. Click **☁ Fog** in the toolbar. A second bar appears.
+2. On its left, pick **Eraser** (not the cloud).
+3. Pick the **Room** shape (the doorway icon, sixth along).
+4. **Click inside the room.** That whole room opens for the players.
+
+**Handwave freely.** Reveal a room when they look into it, a corridor when they walk it, or nothing at all if the room doesn't matter tonight: describe it and move on. The map can stay a mystery to them, never to you: in your view, fog is a grey veil, so you always see everything underneath.
+
+- **Part of a room** (a peek through a door): Eraser with the **Rectangle** or **Brush** shape instead.
+- **Hide a room again** (they leave and the dead move in): the **cloud** (not Eraser) with **Room**, then click inside it.
+- **Check what they see:** click **👁** (bottom right). Black = hidden. Click again to return to your view.
+- **Undo:** Ctrl+Z.
+- **Leave the fog tool:** **✋ Move** (or press V) before you drag tokens.
+
+## Show a hidden token
+Monsters start **hidden**: you see them faded, players don't. When the party can see one: **right-click it → Show**. To hide it again: **right-click → Hide**.
+*Revealing a room does not show the monsters in it. That's deliberate: zombies on slabs look like corpses until they move.*
+
+## Read a statblock (cards)
+Every enemy token is linked to its statblock.
+- **Right-click the token → Preview:** a card with the full statblock, clickable dice, a **pin** icon to keep it open and a handle to drag it aside. Pin one card per enemy type during a fight.
+- **Ctrl-hover** a token for a quick look.
+- Click a token to select it: its **HP bar** shows, with **−** and **+**.
+
+## Run a fight
+1. Select the enemies (drag a box with ✋ Move, or Shift-click), then **right-click → Add to Initiative**. Add the PCs the same way.
+2. **Start combat**, then **Next turn** as you go. **End combat** when it's over.
+3. Damage: select a token and use **−** on its HP bar. At 0: **right-click → Kill**. Then apply **Plague Burst** (it's on the zombie's card).
+
+## Spawn an encounter (the Wake Clock)
+For the Wake Clock, the Dead Rise or a reinforcement:
+1. **Ctrl+P → "Open scene browser" → Encounters** tab → **Mortuary** folder → **double-click** the encounter. A ghost group follows your mouse.
+2. **Click** to place them all, or **Shift-click** to place one at a time (handy for scattering the dead). **Esc** cancels.
+
+- **They arrive visible.** Place them in a room that's still fogged, or select them and **right-click → Hide**.
+- **Atlas rolls the dice:** Clock 5 wake (1d4+1) and Hive rats (1d4) spawn a rolled number.
+- **The Dead Rise** is three encounters (3a, 3b, 3c): one per round. 3b includes Brother Teth; delete him if he's dead or elsewhere.
+- **Reinforcement unit** (1 ogre zombie, 2 zombies): whenever a fight needs more weight.
+- **The Waking** is already placed on scene 1: unhide those tokens instead of spawning it there.
+- **Spawned by mistake?** Press Esc before placing. After placing, the undo button doesn't remove them: **right-click → Delete**.
+
+## Move between scenes
+When the party goes below (crypt passage → drains) or into the sewers: open the next scene's tab, drag the **PCs** in from the scene browser's **Players** tab, and reveal the room they arrive in.
+
+## Show the players
+- In person, on a second screen: **Ctrl+P → "Open player window"**, drag that window to the TV, then **"Show current map in local player window"**.
+- **"Send current map to player view"** sends the scene you're on.
+- The **👁** button previews exactly what they'll see.
+
+## Roll a table
+Click **🪙** in the toolbar: all seven Mortuary tables are listed (fingerprints, omens, someone was here, bodies, what Lucida hears, wandering finds, rewards). Pick one, then **Roll**. The same tables are in [[The Mortuary - Roll Tables]].
+
+## Use the pins
+The numbered and lettered circles are **GM-only**. **Click one** to open its section of the prep.
+
+| Pin | Opens |
+|---|---|
+| 1–6 | The areas |
+| Q | Researcher Quell's body and the sigil key |
+| W | Ways in |
+| X | Ways out |
+| T | Trap placement |
+| H | Handouts (toolkit) |
+| L | The lockdown |
+| C | The Wake Clock |
+| R / ? | The roof and wandering content |
+| ↓ | Stairs between floor and crypt |
+
+## Buttons in the prep
+Each area of the prep has a button block (in reading view). The sewers' block is a folded **Sewer controls** box after area 6. You can stay on the note; drag the map tab beside it to watch.
+
+| Button | What it does |
+|---|---|
+| **Open** | Brings up that room's scene |
+| **Reveal** / **Fog** | Opens or re-covers the room for players |
+| **Show** / **Hide** | The room's creatures (not the party, Orvan, the sealed specimen, the scout or the cruelty-only swarm) |
+| **Initiative** | Adds the room's **shown** enemies and rolls for them: every creature rolls its own d20 plus DEX. The notice shows the totals |
+| **Add party** | Adds the PCs with no number: type in what the players roll |
+| **Start combat** / **Clear initiative** | Runs or empties the tracker (Clear removes everyone) |
+| **+ …** | Spawns that group in the room, **hidden**. Press Show, then Initiative |
+
+- **A fight:** Show → Initiative → Add party → type their rolls → Start combat.
+- Reinforcements mid-fight: spawn, Show, Initiative.
+- **Hivemind** (in the Fight row, off to start): switch it on when rats act as one mind. Rats of the same faction added from then on share one roll (the Hive's rats and swarm, the freed, the conflicted, the Remembering). It stays as you left it.
+- **Rat allies** adds the room's shown freed, conflicted or Remembering rats, for when they fight.
+- Pressing **+** twice spawns twice. Delete extras with **right-click → Delete**.
+- Made by the local plugin **Mortuary cues** (Settings → Community plugins). It relies on Atlas 0.22.1's internals, so **don't update Atlas before the session**. If a button fails, the manual steps above still work.
+
+## Reset a scene
+Rehearsing leaves changes (revealed rooms, moved or spawned tokens). Undo works for fog; delete spawned tokens by hand. To start completely fresh, ask Claude to rebuild the scenes.
+
+*Art and map credits: `atlas-vtt/assets/mortuary/CREDITS.md`. Maps by Dyson Logos (free for personal use).*

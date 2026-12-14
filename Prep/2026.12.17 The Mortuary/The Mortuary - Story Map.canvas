@@ -1,0 +1,800 @@
+{
+	"nodes": [
+		{
+			"id": "g3",
+			"type": "group",
+			"label": "Scene 3 · The Hive's sewers (Imperial Sewers)",
+			"x": 20,
+			"y": 1060,
+			"width": 1000,
+			"height": 330
+		},
+		{
+			"id": "g2",
+			"type": "group",
+			"label": "Scene 2 · The drains and ossuary (Ossuary of Whispers)",
+			"x": 20,
+			"y": 420,
+			"width": 1000,
+			"height": 560
+		},
+		{
+			"id": "g1b",
+			"type": "group",
+			"label": "Scene 1 · The crypt (Cinereous Basilica, bottom)",
+			"x": 20,
+			"y": 60,
+			"width": 1000,
+			"height": 300
+		},
+		{
+			"id": "g1",
+			"type": "group",
+			"label": "Scene 1 · The Mortuary, ground floor (Cinereous Basilica, top)",
+			"x": 20,
+			"y": -620,
+			"width": 1000,
+			"height": 620
+		},
+		{
+			"id": "legend",
+			"type": "text",
+			"text": "**Legend**\n- 🟩 ways in · 🟦 ways out\n- grey cards: rooms (click to open the prep)\n- 🟥 pressure: the Wake Clock and set pieces\n- 🟨 revelations (\"ah-ha\"s), with arrows from where they're found\n- 🟪 the ending\n- grey lines: physical routes (doors, stairs, drains)",
+			"x": -800,
+			"y": -760,
+			"width": 330,
+			"height": 230
+		},
+		{
+			"id": "job",
+			"type": "text",
+			"text": "### The job\nNaiobe, one minute: *burn the Mortuary's dead*, **500 gp** + an item pick. The Guild was **asked for by name**.\n\n[[2026.12.17 The Mortuary - DM Prep#The hook (keep it to about a minute)|The hook]]",
+			"x": -800,
+			"y": -420,
+			"width": 330,
+			"height": 200
+		},
+		{
+			"id": "w-front",
+			"type": "text",
+			"text": "**Front door** (the polite route)\nNE stairs, Naiobe's writ. Orvan greets them.\n[[2026.12.17 The Mortuary - DM Prep#Ways in (the crawl starts wherever they choose)|Ways in]]",
+			"x": -380,
+			"y": -560,
+			"width": 300,
+			"height": 170,
+			"color": "4"
+		},
+		{
+			"id": "w-dock",
+			"type": "text",
+			"text": "**Corpse-cart dock**\nThe big porch, straight into the cold room. Skips Orvan; gnawed straps.",
+			"x": -380,
+			"y": -330,
+			"width": 300,
+			"height": 170,
+			"color": "4"
+		},
+		{
+			"id": "w-roof",
+			"type": "text",
+			"text": "**Roof or chimney**\nNW roof stairs into the cold room, or down the flue into the crematorium. Sees the sabotage from above.",
+			"x": -380,
+			"y": -100,
+			"width": 300,
+			"height": 170,
+			"color": "4"
+		},
+		{
+			"id": "w-sewer",
+			"type": "text",
+			"text": "**Up from the sewers**\nLucida's old back ways, or a Remembering rat guides. Arrives through the squeeze into Quell's refuge.",
+			"x": -380,
+			"y": 1260,
+			"width": 300,
+			"height": 170,
+			"color": "4"
+		},
+		{
+			"id": "a1",
+			"type": "text",
+			"text": "### 1 · Front office\nNE room. Orvan (infected), the brass bell, the locked records.\n🔎 ledger 31 vs 24 · duty roster · hand-and-eye receipts\n[[2026.12.17 The Mortuary - DM Prep#1. Front office and records|open in prep]]",
+			"x": 60,
+			"y": -570,
+			"width": 300,
+			"height": 170
+		},
+		{
+			"id": "a5",
+			"type": "text",
+			"text": "### 5 · Ward control\nThe star room. Sigil board, override, **the city map**.\n⚠ override opens *every* door\n[[2026.12.17 The Mortuary - DM Prep#5. Ward control room|open in prep]]",
+			"x": 680,
+			"y": -570,
+			"width": 300,
+			"height": 170
+		},
+		{
+			"id": "a2",
+			"type": "text",
+			"text": "### 2 · Cold room\nThe nave: slabs between pillars. RESEARCH PRIORITY tags; missing left hands and eyes.\n[[2026.12.17 The Mortuary - DM Prep#2. Cold room|open in prep]]",
+			"x": 60,
+			"y": -300,
+			"width": 300,
+			"height": 170
+		},
+		{
+			"id": "wander1",
+			"type": "text",
+			"text": "**Wandering**\nApse = Dustmen's chapel (short rest) · table room = staff dormitory (diaries) · roof\n[[2026.12.17 The Mortuary - DM Prep#Content for wandering off|open in prep]]",
+			"x": 370,
+			"y": -300,
+			"width": 280,
+			"height": 170
+		},
+		{
+			"id": "a-stairs",
+			"type": "text",
+			"text": "**Stairs down**: crypt stair from the nave to the passage. Drawers are behind a **secret door**; the lab's two doors are **warded**.",
+			"x": 370,
+			"y": -110,
+			"width": 280,
+			"height": 100
+		},
+		{
+			"id": "a3",
+			"type": "text",
+			"text": "### 3 · Crematorium\nWest end. Furnace sabotaged (flue packed, bellows slashed); rat droppings.\n[[2026.12.17 The Mortuary - DM Prep#3. Crematorium|open in prep]]",
+			"x": 60,
+			"y": 110,
+			"width": 300,
+			"height": 170
+		},
+		{
+			"id": "drawers",
+			"type": "text",
+			"text": "**The drawers**\nNiche corridor. Drawer 9: the sealed spreader specimen.",
+			"x": 370,
+			"y": 110,
+			"width": 280,
+			"height": 170
+		},
+		{
+			"id": "a4",
+			"type": "text",
+			"text": "### 4 · Laboratory (warded)\nEast room. Open cages, research notes, **1d4+1 cures**, the letter. Subject C rats.\n[[2026.12.17 The Mortuary - DM Prep#4. The laboratory (warded)|open in prep]]",
+			"x": 680,
+			"y": 110,
+			"width": 300,
+			"height": 170
+		},
+		{
+			"id": "a6",
+			"type": "text",
+			"text": "### 6 · Sluice hall\nOld ossuary under the crypt. Drain-flood trap.\n[[2026.12.17 The Mortuary - DM Prep#6. The drains and ossuary (below)|open in prep]]",
+			"x": 60,
+			"y": 470,
+			"width": 300,
+			"height": 170
+		},
+		{
+			"id": "memorial",
+			"type": "text",
+			"text": "**The Rat War memorial**\nNorth hall dais. *\"They never named our dead.\"* A Remembering scout waits.",
+			"x": 370,
+			"y": 470,
+			"width": 280,
+			"height": 170
+		},
+		{
+			"id": "shrine",
+			"type": "text",
+			"text": "**The bone shrine**\nNE chamber: **Brother Teth**, the backup bell, the caged conflicted rat.",
+			"x": 680,
+			"y": 470,
+			"width": 300,
+			"height": 170
+		},
+		{
+			"id": "researcher",
+			"type": "text",
+			"text": "**The researcher's refuge**\nSE shelved room: her body (killed by the Vecnans), **the sigil key**.",
+			"x": 370,
+			"y": 720,
+			"width": 280,
+			"height": 170
+		},
+		{
+			"id": "sewers",
+			"type": "text",
+			"text": "**Hive territory**\nPatrolling Hive rats; Unbound rats help those who were kind. Quietest route.",
+			"x": 60,
+			"y": 1110,
+			"width": 300,
+			"height": 170
+		},
+		{
+			"id": "manhole",
+			"type": "text",
+			"text": "**Street manhole**\nSE well-shaft up to the street: in or out.",
+			"x": 680,
+			"y": 1110,
+			"width": 300,
+			"height": 150
+		},
+		{
+			"id": "clock",
+			"type": "text",
+			"text": "### Wake Clock\n+1 per 10 min, loud acts, bursts. Players see effects, never the number.\n[[2026.12.17 The Mortuary - DM Prep#The Wake Clock (8 segments)|open in prep]]",
+			"x": -380,
+			"y": 1500,
+			"width": 330,
+			"height": 200,
+			"color": "1"
+		},
+		{
+			"id": "c2",
+			"type": "text",
+			"text": "**2–3**\nA sheet moved; a cleared room has changed",
+			"x": 20,
+			"y": 1500,
+			"width": 300,
+			"height": 200,
+			"color": "1"
+		},
+		{
+			"id": "c4",
+			"type": "text",
+			"text": "**4 · Lockdown**\nOrvan rings the bell; wards seal\n[[2026.12.17 The Mortuary - DM Prep#The lockdown|open]]",
+			"x": 350,
+			"y": 1500,
+			"width": 300,
+			"height": 200,
+			"color": "1"
+		},
+		{
+			"id": "c5",
+			"type": "text",
+			"text": "**5 · Set piece 1: The Waking**\n1d4+1 wake; the cold room rises",
+			"x": 680,
+			"y": 1500,
+			"width": 300,
+			"height": 200,
+			"color": "1"
+		},
+		{
+			"id": "c6",
+			"type": "text",
+			"text": "**6**\nA new trap behind them; Teth rings the backup bell if Orvan was stopped",
+			"x": 1010,
+			"y": 1500,
+			"width": 300,
+			"height": 200,
+			"color": "1"
+		},
+		{
+			"id": "c7",
+			"type": "text",
+			"text": "**7**\nA spreader wakes among the slabs",
+			"x": 1340,
+			"y": 1500,
+			"width": 300,
+			"height": 200,
+			"color": "1"
+		},
+		{
+			"id": "c8",
+			"type": "text",
+			"text": "**8 · Set piece 3: The Dead Rise**\nEverything wakes; Teth and the swarm join (bone shrine, scene 2). Hold a room or get out",
+			"x": 1670,
+			"y": 1500,
+			"width": 300,
+			"height": 200,
+			"color": "1"
+		},
+		{
+			"id": "gauntlet",
+			"type": "text",
+			"text": "**Set piece 2: The trap gauntlet**\nLab or drains: 2–3 infection traps + flood or oil. Swarm only if cruel to rats.",
+			"x": 680,
+			"y": 1760,
+			"width": 330,
+			"height": 170,
+			"color": "1"
+		},
+		{
+			"id": "r1",
+			"type": "text",
+			"text": "**This was orchestrated**\nasked for by name, lockdown timing, traps behind them, the sabotage, a second hand in the ledger\n[[2026.12.17 The Mortuary - DM Prep#Revelations (each reachable from several places)|open]]",
+			"x": 1200,
+			"y": -560,
+			"width": 330,
+			"height": 200,
+			"color": "3"
+		},
+		{
+			"id": "r2",
+			"type": "text",
+			"text": "**The rats were wronged**\n\"responds to speech\", the memorial, the letter\n[[2026.12.17 The Mortuary - DM Prep#Revelations (each reachable from several places)|open]]",
+			"x": 1200,
+			"y": -260,
+			"width": 330,
+			"height": 200,
+			"color": "3"
+		},
+		{
+			"id": "r3",
+			"type": "text",
+			"text": "**The cult coaxed the rats**\nhand-and-eye receipts, the cage, droppings in the sabotage\n[[2026.12.17 The Mortuary - DM Prep#Revelations (each reachable from several places)|open]]",
+			"x": 1200,
+			"y": 40,
+			"width": 330,
+			"height": 200,
+			"color": "3"
+		},
+		{
+			"id": "r4",
+			"type": "text",
+			"text": "**Controlled exposure, using the Guild's dead**\nnotes, PRIORITY tags, the missing seven\n[[2026.12.17 The Mortuary - DM Prep#Revelations (each reachable from several places)|open]]",
+			"x": 1200,
+			"y": 340,
+			"width": 330,
+			"height": 200,
+			"color": "3"
+		},
+		{
+			"id": "r5",
+			"type": "text",
+			"text": "**The virus shapes the city**\nthe map, Orvan's memory gaps, the roster\n[[2026.12.17 The Mortuary - DM Prep#Revelations (each reachable from several places)|open]]",
+			"x": 1200,
+			"y": 640,
+			"width": 330,
+			"height": 200,
+			"color": "3"
+		},
+		{
+			"id": "x1",
+			"type": "text",
+			"text": "**Break a ward and run**\nLoud (+1), plague puff, the alliance knows.\n[[2026.12.17 The Mortuary - DM Prep#The three ways out|open]]",
+			"x": 1660,
+			"y": -330,
+			"width": 300,
+			"height": 170,
+			"color": "5"
+		},
+		{
+			"id": "x2",
+			"type": "text",
+			"text": "**Use the override**\nOpens every door: contain the dead first.",
+			"x": 1660,
+			"y": -60,
+			"width": 300,
+			"height": 170,
+			"color": "5"
+		},
+		{
+			"id": "x3",
+			"type": "text",
+			"text": "**Out through the drains**\nSlow, dark, the squeeze, but past the memorial and Teth.",
+			"x": 1660,
+			"y": 210,
+			"width": 300,
+			"height": 170,
+			"color": "5"
+		},
+		{
+			"id": "end",
+			"type": "text",
+			"text": "### Debrief: the peril\nThe map + people placed around the city + *the Lady's power rests on the living* → **Sigil is in danger.** 500 gp, item picks, an omen.\nNot revealed: Vecna's name.\n[[2026.12.17 The Mortuary - DM Prep#After the session|open in prep]]",
+			"x": 2080,
+			"y": -60,
+			"width": 360,
+			"height": 300,
+			"color": "6"
+		}
+	],
+	"edges": [
+		{
+			"id": "e0",
+			"fromNode": "job",
+			"fromSide": "right",
+			"toNode": "w-front",
+			"toSide": "left"
+		},
+		{
+			"id": "e1",
+			"fromNode": "job",
+			"fromSide": "right",
+			"toNode": "w-dock",
+			"toSide": "left"
+		},
+		{
+			"id": "e2",
+			"fromNode": "job",
+			"fromSide": "right",
+			"toNode": "w-roof",
+			"toSide": "left"
+		},
+		{
+			"id": "e3",
+			"fromNode": "job",
+			"fromSide": "right",
+			"toNode": "w-sewer",
+			"toSide": "left"
+		},
+		{
+			"id": "e4",
+			"fromNode": "w-front",
+			"fromSide": "right",
+			"toNode": "a1",
+			"toSide": "left"
+		},
+		{
+			"id": "e5",
+			"fromNode": "w-dock",
+			"fromSide": "right",
+			"toNode": "a2",
+			"toSide": "left"
+		},
+		{
+			"id": "e6",
+			"fromNode": "w-roof",
+			"fromSide": "right",
+			"toNode": "a2",
+			"toSide": "left",
+			"label": "roof stair"
+		},
+		{
+			"id": "e7",
+			"fromNode": "w-roof",
+			"fromSide": "bottom",
+			"toNode": "a3",
+			"toSide": "left",
+			"label": "chimney"
+		},
+		{
+			"id": "e8",
+			"fromNode": "a1",
+			"fromSide": "right",
+			"toNode": "a5",
+			"toSide": "left",
+			"label": "office door"
+		},
+		{
+			"id": "e9",
+			"fromNode": "a2",
+			"fromSide": "right",
+			"toNode": "a5",
+			"toSide": "bottom",
+			"label": "east door"
+		},
+		{
+			"id": "e10",
+			"fromNode": "a2",
+			"fromSide": "right",
+			"toNode": "wander1",
+			"toSide": "left"
+		},
+		{
+			"id": "e11",
+			"fromNode": "a2",
+			"fromSide": "right",
+			"toNode": "a-stairs",
+			"toSide": "left",
+			"label": "crypt stair"
+		},
+		{
+			"id": "e12",
+			"fromNode": "a-stairs",
+			"fromSide": "bottom",
+			"toNode": "drawers",
+			"toSide": "top",
+			"label": "secret door"
+		},
+		{
+			"id": "e13",
+			"fromNode": "a5",
+			"fromSide": "bottom",
+			"toNode": "a4",
+			"toSide": "top",
+			"label": "warded stair"
+		},
+		{
+			"id": "e14",
+			"fromNode": "a-stairs",
+			"fromSide": "left",
+			"toNode": "a3",
+			"toSide": "right",
+			"label": "passage"
+		},
+		{
+			"id": "e15",
+			"fromNode": "drawers",
+			"fromSide": "right",
+			"toNode": "a4",
+			"toSide": "left",
+			"label": "warded door"
+		},
+		{
+			"id": "e16",
+			"fromNode": "a3",
+			"fromSide": "bottom",
+			"toNode": "a6",
+			"toSide": "top",
+			"label": "SW passage"
+		},
+		{
+			"id": "e17",
+			"fromNode": "a6",
+			"fromSide": "right",
+			"toNode": "memorial",
+			"toSide": "left"
+		},
+		{
+			"id": "e18",
+			"fromNode": "a6",
+			"fromSide": "right",
+			"toNode": "shrine",
+			"toSide": "left"
+		},
+		{
+			"id": "e19",
+			"fromNode": "a6",
+			"fromSide": "bottom",
+			"toNode": "researcher",
+			"toSide": "top"
+		},
+		{
+			"id": "e20",
+			"fromNode": "researcher",
+			"fromSide": "bottom",
+			"toNode": "sewers",
+			"toSide": "top",
+			"label": "the squeeze"
+		},
+		{
+			"id": "e21",
+			"fromNode": "sewers",
+			"fromSide": "right",
+			"toNode": "manhole",
+			"toSide": "left"
+		},
+		{
+			"id": "e22",
+			"fromNode": "w-sewer",
+			"fromSide": "right",
+			"toNode": "sewers",
+			"toSide": "left"
+		},
+		{
+			"id": "e23",
+			"fromNode": "manhole",
+			"fromSide": "bottom",
+			"toNode": "w-sewer",
+			"toSide": "bottom"
+		},
+		{
+			"id": "e24",
+			"fromNode": "clock",
+			"fromSide": "right",
+			"toNode": "c2",
+			"toSide": "left",
+			"color": "1"
+		},
+		{
+			"id": "e25",
+			"fromNode": "c2",
+			"fromSide": "right",
+			"toNode": "c4",
+			"toSide": "left",
+			"color": "1"
+		},
+		{
+			"id": "e26",
+			"fromNode": "c4",
+			"fromSide": "right",
+			"toNode": "c5",
+			"toSide": "left",
+			"color": "1"
+		},
+		{
+			"id": "e27",
+			"fromNode": "c5",
+			"fromSide": "right",
+			"toNode": "c6",
+			"toSide": "left",
+			"color": "1"
+		},
+		{
+			"id": "e28",
+			"fromNode": "c6",
+			"fromSide": "right",
+			"toNode": "c7",
+			"toSide": "left",
+			"color": "1"
+		},
+		{
+			"id": "e29",
+			"fromNode": "c7",
+			"fromSide": "right",
+			"toNode": "c8",
+			"toSide": "left",
+			"color": "1"
+		},
+		{
+			"id": "e30",
+			"fromNode": "c4",
+			"fromSide": "top",
+			"toNode": "a1",
+			"toSide": "bottom",
+			"label": "Orvan",
+			"color": "1"
+		},
+		{
+			"id": "e31",
+			"fromNode": "c5",
+			"fromSide": "top",
+			"toNode": "a2",
+			"toSide": "bottom",
+			"color": "1"
+		},
+		{
+			"id": "e32",
+			"fromNode": "c7",
+			"fromSide": "top",
+			"toNode": "drawers",
+			"toSide": "bottom",
+			"color": "1"
+		},
+		{
+			"id": "e33",
+			"fromNode": "gauntlet",
+			"fromSide": "right",
+			"toNode": "a4",
+			"toSide": "right",
+			"color": "1"
+		},
+		{
+			"id": "e34",
+			"fromNode": "gauntlet",
+			"fromSide": "left",
+			"toNode": "a6",
+			"toSide": "bottom",
+			"color": "1"
+		},
+		{
+			"id": "e35",
+			"fromNode": "a1",
+			"fromSide": "right",
+			"toNode": "r1",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e36",
+			"fromNode": "a3",
+			"fromSide": "right",
+			"toNode": "r1",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e37",
+			"fromNode": "a4",
+			"fromSide": "right",
+			"toNode": "r2",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e38",
+			"fromNode": "memorial",
+			"fromSide": "right",
+			"toNode": "r2",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e39",
+			"fromNode": "a1",
+			"fromSide": "right",
+			"toNode": "r3",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e40",
+			"fromNode": "shrine",
+			"fromSide": "right",
+			"toNode": "r3",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e41",
+			"fromNode": "a3",
+			"fromSide": "right",
+			"toNode": "r3",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e42",
+			"fromNode": "a4",
+			"fromSide": "right",
+			"toNode": "r4",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e43",
+			"fromNode": "a2",
+			"fromSide": "right",
+			"toNode": "r4",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e44",
+			"fromNode": "a5",
+			"fromSide": "right",
+			"toNode": "r5",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e45",
+			"fromNode": "a1",
+			"fromSide": "right",
+			"toNode": "r5",
+			"toSide": "left",
+			"color": "3"
+		},
+		{
+			"id": "e46",
+			"fromNode": "a1",
+			"fromSide": "top",
+			"toNode": "x1",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "e47",
+			"fromNode": "a5",
+			"fromSide": "right",
+			"toNode": "x2",
+			"toSide": "left",
+			"color": "5"
+		},
+		{
+			"id": "e48",
+			"fromNode": "manhole",
+			"fromSide": "right",
+			"toNode": "x3",
+			"toSide": "left",
+			"color": "5"
+		},
+		{
+			"id": "e49",
+			"fromNode": "x1",
+			"fromSide": "right",
+			"toNode": "end",
+			"toSide": "left",
+			"color": "6"
+		},
+		{
+			"id": "e50",
+			"fromNode": "x2",
+			"fromSide": "right",
+			"toNode": "end",
+			"toSide": "left",
+			"color": "6"
+		},
+		{
+			"id": "e51",
+			"fromNode": "x3",
+			"fromSide": "right",
+			"toNode": "end",
+			"toSide": "left",
+			"color": "6"
+		}
+	]
+}
