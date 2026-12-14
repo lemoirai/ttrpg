@@ -6,6 +6,7 @@ tags: [mortuary, creature]
 ```statblock
 creature: "Swarm of Rats"
 name: "Swarm of Cranium Rats (Hive)"
+ac: 12
 hp: "76 (17d8)"
 cr: "5"
 stats: [9, 14, 10, 15, 11, 14]

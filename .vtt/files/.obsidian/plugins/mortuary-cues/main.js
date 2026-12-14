@@ -1,6 +1,6 @@
 // Mortuary cues: buttons in DM notes that drive Atlas VTT scenes.
 // Uses Atlas's internal store (tested on 0.22.1); an Atlas update may break it.
-const { Plugin, Notice, TFile, ItemView, MarkdownRenderChild, Modal, MarkdownRenderer, setIcon } = require("obsidian");
+const { Plugin, Notice, TFile, ItemView, MarkdownRenderChild, Modal, MarkdownRenderer, parseYaml, setIcon } = require("obsidian");
 const PANEL = "mortuary-dm-panel";
 const SCENES = "atlas-vtt/collections/Default/scenes/Mortuary/";
 const MAPS = [["1-mortuary", "Mortuary"], ["2-ossuary", "Ossuary"], ["3-sewers", "Sewers"]].map(([f, name]) => ({ name, scene: `${SCENES}${f}.atlasmap` }));
@@ -40,6 +40,38 @@ function parseTables(md) {
   }).filter(Boolean);
 }
 const TOOLKIT = "Vecna's Reach - DM Toolkit";
+const CARDS = "atlas-vtt/collections/Default/statblocks/Mortuary/";
+const ABILITIES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
+// "2d8 + 4" -> { total, faces }; a critical rolls the dice twice
+function rollDice(expr, crit) {
+  const m = expr.replace(/\s+/g, "").match(/^(\d+)d(\d+)([+-]\d+)?$/);
+  if (!m) return { total: Number(expr) || 0, faces: [] };
+  const faces = Array.from({ length: Number(m[1]) * (crit ? 2 : 1) }, () => die(Number(m[2])));
+  return { total: faces.reduce((a, b) => a + b, Number(m[3] || 0)), faces };
+}
+// what an action's text asks to be rolled
+function parseAction(desc) {
+  const main = desc.split(/, or (?=\d)/)[0]; // ignore the "half hit points" alternative
+  const hit = main.match(/([+-]\d+) to hit/);
+  const save = main.match(/DC (\d+) (\w+)(?: saving throw| save)/);
+  const damage = [...main.matchAll(/(\d+d\d+(?:\s*[+-]\s*\d+)?)\)?\s*(\w+)?/g)].map((d) => ({ dice: d[1], type: d[2] && d[2] !== "damage" ? d[2] : "" }));
+  if (!damage.length) { const flat = main.match(/Hit: (\d+) (\w+) damage/); if (flat) damage.push({ dice: flat[1], type: flat[2] }); }
+  return { toHit: hit ? Number(hit[1]) : null, save: save ? `DC ${save[1]} ${save[2]} save` : null, damage };
+}
+function rollAction(action) {
+  const a = parseAction(action.desc), lines = [];
+  let crit = false;
+  if (a.toHit !== null) {
+    const d = die(20);
+    crit = d === 20;
+    lines.push(`To hit: ${d + a.toHit}  (d20 ${d} ${a.toHit < 0 ? "−" : "+"} ${Math.abs(a.toHit)})${crit ? "  CRITICAL" : d === 1 ? "  natural 1" : ""}`);
+  }
+  if (a.save) lines.push(a.save);
+  for (const x of a.damage) lines.push(`Damage: ${rollDice(x.dice, crit).total} ${x.type}  (${x.dice}${crit ? ", doubled" : ""})`);
+  return lines.join("\n");
+}
+const rollable = (a) => { const x = parseAction(a.desc); return x.toHit !== null || x.damage.length > 0; };
+
 // Atlas keeps zoom only per open tab, in memory; these read and set the live map view
 const viewportOf = (leaf) => leaf?.view?._serviceManager?.rendererService?.getViewport?.() || null;
 const readView = (vp) => ({ x: Math.round(vp.center.x), y: Math.round(vp.center.y), scale: Math.round(vp.scale.x * 10000) / 10000 });
@@ -78,9 +110,10 @@ module.exports = class MortuaryCues extends Plugin {
     this.start = await read("start.json");
     this.saved = await read("saved.json");
     this.views = await read("views.json");
+    this.sounds = await read("sounds.json");
     this.seen = new WeakMap();
-    this.registerInterval(window.setInterval(() => this.trackViews(), 500));
-    this.settings = Object.assign({ hivemind: false }, await this.loadData());
+    this.registerInterval(window.setInterval(() => this.trackViews(), 200));
+    this.settings = Object.assign({ hivemind: false, sound: false }, await this.loadData());
     this.history = [];
     this.results = [];
     this.watchers = new Set();
@@ -127,7 +160,7 @@ module.exports = class MortuaryCues extends Plugin {
   chips(el, ctx) {
     for (const code of Array.from(el.querySelectorAll("code"))) {
       if (code.parentElement?.tagName === "PRE") continue;
-      const m = code.textContent.match(/^vtt:(scene|roll|handout)\s+(.+)$/);
+      const m = code.textContent.match(/^vtt:(scene|roll|handout|sound|trap|dice)\s+(.+)$/);
       if (!m) continue;
       const [, verb, arg] = m, span = createSpan();
       code.replaceWith(span);
@@ -137,6 +170,9 @@ module.exports = class MortuaryCues extends Plugin {
         new Notice(`${r.title}: ${r.n}\n${r.text}`, 15000);
       });
       else if (verb === "handout") button(span, "scroll-text", `Handout ${arg}`, () => this.handout(arg), "Show the players' text");
+      else if (verb === "sound") button(span, "volume-2", `Play ${arg}`, () => this.play(arg), "Play this sound");
+      else if (verb === "trap") button(span, "triangle-alert", `Trap: ${arg}`, () => this.springTrap(arg), "DCs, damage roll and sound");
+      else if (verb === "dice") button(span, "dices", arg, () => { const r = rollDice(arg); this.note(arg, r.faces.join(" + "), r.total); new Notice(`${arg}: ${r.total}`, 8000); }, "Roll it");
       else span.setText(code.textContent);
       this.markOrigin(span, el, ctx);
     }
@@ -200,10 +236,13 @@ module.exports = class MortuaryCues extends Plugin {
   // Returns a function that brings the button's label up to date.
   undoButton(parent) {
     const b = button(parent, "undo-2", "Undo", () => this.undo());
+    b.style.cssText += ";width:17em;max-width:100%;justify-content:flex-start;overflow:hidden";
+    b.lastChild.style.cssText = "overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0";
     const paint = () => {
       const last = this.history[this.history.length - 1];
       b.setLabel(last ? `Undo: ${last.label}` : "Nothing to undo");
       b.disabled = !last;
+      b.title = last ? `Undo: ${last.label}` : "";
     };
     paint();
     return paint;
@@ -254,6 +293,8 @@ module.exports = class MortuaryCues extends Plugin {
     if (!leaf) { leaf = ws.getRightLeaf(false); await leaf.setViewState({ type: PANEL, active: true }); }
     ws.revealLeaf(leaf);
   }
+
+  roomKey(room) { return Object.keys(this.rooms).find((k) => this.rooms[k].name === room.name); }
 
   // Remember how to reverse an action on the scene it happened on.
   record(room, label, revert) {
@@ -307,6 +348,7 @@ module.exports = class MortuaryCues extends Plugin {
     const before = new Set(Object.keys(store.getState().objects.fog));
     store.getState().addFogOperation({ id: `fog_cue_${Date.now()}`, kind: "fog", timestamp: Date.now(), type: "lasso", isErasing: reveal, points: room.polygon.map((p) => ({ ...p })) });
     const made = Object.keys(store.getState().objects.fog).filter((id) => !before.has(id));
+    if (reveal) this.cue(`reveal:${this.roomKey(room)}`);
     this.record(room, `${reveal ? "reveal" : "cover"} ${room.name}`, (st) => {
       // Atlas's removeObjects skips fog patches, so take them out of the list
       const objects = st.getState().objects, left = { ...objects.fog };
@@ -329,6 +371,7 @@ module.exports = class MortuaryCues extends Plugin {
     if (!changes.length) { new Notice(`${room.name}: nothing to ${hide ? "hide" : "show"}`); return; }
     const ids = changes.map((t) => t.id);
     store.getState().updateTokens(ids.map((id) => ({ id, changes: { isHidden: hide } })));
+    if (!hide) { const kinds = new Set(changes.map(kind)); const k = [...kinds].find((x) => this.sounds.triggers?.[`show:${x}`]); if (k) this.cue(`show:${k}`); }
     this.record(room, `${hide ? "hide" : "show"} ${ids.length} in ${room.name}`,
       (st) => st.getState().updateTokens(ids.filter((id) => st.getState().objects.tokens[id]).map((id) => ({ id, changes: { isHidden: !hide } }))));
     new Notice(`${room.name}: ${ids.length} creature(s) ${hide ? "hidden" : "shown"}`);
@@ -389,12 +432,102 @@ module.exports = class MortuaryCues extends Plugin {
     const ws = this.app.workspace;
     const store = ws.getLeavesOfType("atlas-vtt")[0]?.view?.store || (await this.open(room, false));
     const was = JSON.parse(JSON.stringify(store.getState().initiative));
-    if (what === "start") { store.getState().startCombat(); store.getState().setInitiativeTrackerOpen(true); }
+    if (what === "start") { this.cue("combat:start"); store.getState().startCombat(); store.getState().setInitiativeTrackerOpen(true); }
     else if (what === "end") store.getState().endCombat();
     else store.getState().resetInitiative();
     this.record({ scene: store.getState().mapPath }, `${what} ${what === "clear" ? "initiative" : "combat"}`,
       (st) => { st.setState({ initiative: was }); st.getState().setInitiativeTrackerOpen(true); });
     new Notice({ start: "Combat started", end: "Combat ended", clear: "Initiative cleared" }[what]);
+  }
+
+  note(title, text, n) {
+    this.results.unshift({ title, text, n });
+    this.results.length = Math.min(this.results.length, 6);
+    this.changed();
+    return this.results[0];
+  }
+
+  // A creature as the card shows it: the bestiary entry with the card's own fields on top.
+  async creature(cardName) {
+    const file = `${CARDS}${cardName}.md`;
+    const md = await this.app.vault.adapter.read(file);
+    const own = parseYaml(md.split("```statblock\n")[1].split("\n```")[0]);
+    const base = own.creature ? window.FantasyStatblocks?.getCreatureFromBestiary(own.creature) : null;
+    return { ...(base || {}), ...own };
+  }
+
+  // The card names of everything with a statblock on the open map, hidden or not.
+  cardsOnMap(store) {
+    const cards = Object.values(store.getState().objects.tokens).map((t) => t.statblockPath).filter(Boolean);
+    return [...new Set(cards.map((c) => c.split("/").pop().replace(/\.md$/, "")))].sort();
+  }
+
+  async traps() {
+    const file = this.app.metadataCache.getFirstLinkpathDest(TOOLKIT, "");
+    if (!file) return [];
+    const md = await this.app.vault.cachedRead(file);
+    const part = md.split(/^## Traps and hazards.*$/m)[1]?.split(/^## /m)[0] || "";
+    return part.split("\n").filter((l) => /^\|\s*\*\*/.test(l)).map((l) => {
+      const [name, trigger, detect, effect] = l.replace(/^\||\|\s*$/g, "").split("|").map((c) => plain(c.trim()));
+      return { name: name.replace(/\s*\(.*$/, ""), where: name, trigger, detect, effect };
+    });
+  }
+
+  async springTrap(name) {
+    const t = (await this.traps()).find((x) => x.name.toLowerCase() === name.toLowerCase());
+    if (!t) throw new Error(`trap "${name}" not found in the toolkit`);
+    const rolls = [...t.effect.matchAll(/(\d+d\d+)\s*(\w+)?/g)].map((m) => `${m[2] && m[2] !== "damage" ? m[2] : "Roll"}: ${rollDice(m[1]).total}  (${m[1]})`);
+    this.cue(`trap:${t.name}`);
+    const r = this.note(t.where, [`Trigger: ${t.trigger}`, `Spot / disarm: ${t.detect}`, `Effect: ${t.effect}`, ...rolls].join("\n"));
+    new Notice(`${r.title}\n${r.text}`, 20000);
+  }
+
+  // ---- Sound, played through the DnDJay soundboard ----
+  soundFile(cue) {
+    const path = this.sounds.files?.[cue];
+    return path && this.app.vault.getAbstractFileByPath(path) ? { name: cue, path } : null;
+  }
+
+  async play(cue) {
+    const dj = this.app.plugins.plugins.dndjay, ref = this.soundFile(cue);
+    if (!dj) { new Notice("Enable the DnDJay Soundboard plugin for sound"); return; }
+    if (!ref) { new Notice(`No sound file for "${cue}"`); return; }
+    await dj.engine.fireQuick(ref);
+  }
+
+  // Plays the cue tied to something that just happened, if sound is on.
+  async cue(event) {
+    const name = this.settings.sound && this.sounds.triggers?.[event];
+    if (name && this.soundFile(name)) await this.play(name);
+  }
+
+  // The open map's looping background on DnDJay's Ambience channel.
+  async ambience(scene) {
+    const dj = this.app.plugins.plugins.dndjay;
+    if (!dj) return;
+    const name = this.settings.sound && this.sounds.maps?.[scene.split("/").pop().replace(/\.atlasmap$/, "")]?.ambience;
+    const ref = name && this.soundFile(name);
+    if (!ref) { if (this.playing) dj.engine.stopChannel(1); this.playing = null; return; }
+    if (this.playing === ref.path && dj.engine.isChannelPlaying(1)) return;
+    this.playing = ref.path;
+    await dj.engine.loadBed(1, ref, true);
+  }
+
+  stopSound() {
+    const dj = this.app.plugins.plugins.dndjay;
+    if (dj) { for (const c of [0, 1, 2]) dj.engine.stopChannel(c); dj.engine.stopQuick(); }
+    this.playing = null;
+  }
+
+  async toggleSound() {
+    this.settings.sound = !this.settings.sound;
+    await this.saveData(this.settings);
+    if (!this.settings.sound) this.stopSound();
+    else {
+      const path = this.app.workspace.getLeavesOfType("atlas-vtt")[0]?.view?.store?.getState().mapPath;
+      if (path) await this.ambience(path);
+    }
+    this.changed();
   }
 
   // Remember each map's zoom and position, and put it back when that map is opened again.
@@ -405,10 +538,11 @@ module.exports = class MortuaryCues extends Plugin {
       // a hidden tab has no size, so what it reports isn't a view the DM chose
       if (!s?.mapPath || !s.mapLoaded || s.mapLoading || !vp || !leaf.view.containerEl.offsetParent) continue;
       let seen = this.seen.get(leaf);
-      if (seen?.path !== s.mapPath) { this.seen.set(leaf, (seen = { path: s.mapPath, ticks: 0, sample: null })); }
+      if (seen?.path !== s.mapPath) { this.seen.set(leaf, (seen = { path: s.mapPath, ticks: 0, sample: null })); this.ambience(s.mapPath).catch(console.error); }
       seen.ticks++;
-      if (seen.ticks < 3) continue; // let Atlas finish placing the map
-      if (seen.ticks === 3 && this.views[s.mapPath]) { setView(vp, this.views[s.mapPath]); continue; }
+      // apply at once, and again shortly after in case Atlas placed the map later
+      if (this.views[s.mapPath] && (seen.ticks === 1 || seen.ticks === 4)) { setView(vp, this.views[s.mapPath]); continue; }
+      if (seen.ticks < 7) continue;
       // store the previous reading: it was taken while this map was certainly the one on screen
       if (seen.sample && JSON.stringify(seen.sample) !== JSON.stringify(this.views[s.mapPath])) { this.views[s.mapPath] = seen.sample; dirty = true; }
       seen.sample = readView(vp);
@@ -513,6 +647,7 @@ module.exports = class MortuaryCues extends Plugin {
     const before = new Set(Object.keys(store.getState().objects.tokens));
     store.getState().addTokens(tokens);
     const made = Object.keys(store.getState().objects.tokens).filter((id) => !before.has(id));
+    this.cue(`spawn:${s.encounter}`);
     this.record(room, `spawn ${s.label} in ${room.name}`, (st) => {
       st.getState().initiative.entries.filter((e) => made.includes(e.tokenId)).forEach((e) => st.getState().removeFromInitiative(e.id));
       st.getState().removeObjects(made);
@@ -529,12 +664,23 @@ class DmPanel extends ItemView {
 
   async onOpen() {
     this.tables = parseTables(await this.app.vault.adapter.read(TABLES).catch(() => ""));
-    this.paint = () => this.render();
+    this.paint = () => this.load();
+    this.trapList = await this.plugin.traps().catch(() => []);
     this.plugin.watchers.add(this.paint);
-    this.registerInterval(window.setInterval(() => { if (this.currentScene() !== this.scene) this.render(); }, 1000));
-    this.render();
+    this.registerInterval(window.setInterval(() => { if (this.currentScene() !== this.loaded) this.load(); }, 1000));
+    await this.load();
   }
   async onClose() { this.plugin.watchers.delete(this.paint); }
+
+  // Which creatures are on the open map, and the chosen one's numbers.
+  async load() {
+    this.loaded = this.currentScene();
+    const store = this.app.workspace.getLeavesOfType("atlas-vtt")[0]?.view?.store;
+    this.cards = store && this.loaded ? this.plugin.cardsOnMap(store) : [];
+    if (!this.cards.includes(this.card)) this.card = this.cards[0];
+    this.stat = this.card ? await this.plugin.creature(this.card).catch(() => null) : null;
+    this.render();
+  }
 
   currentScene() {
     return this.app.workspace.getLeavesOfType("atlas-vtt")[0]?.view?.store?.getState().mapPath || null;
@@ -548,8 +694,13 @@ class DmPanel extends ItemView {
     const stack = () => { const d = el.createDiv(); d.style.cssText = "display:flex;flex-wrap:wrap;gap:4px"; return d; };
 
     const top2 = stack();
+    top2.style.flexWrap = "nowrap";
     p.backButton(top2);
     p.undoButton(top2);
+    top2.lastChild.style.cssText += ";width:auto;flex:1;min-width:0";
+    const out = el.createDiv();
+    out.style.cssText = "height:11em;overflow-y:auto;margin-top:8px;padding:6px 8px;border:1px solid var(--background-modifier-border);border-radius:6px";
+    if (!p.results.length) out.createDiv({ text: "Rolls appear here" }).style.color = "var(--text-faint)";
 
     head("Map");
     const maps = stack();
@@ -565,7 +716,7 @@ class DmPanel extends ItemView {
       button(bar, "save", "Save", () => p.saveScene(here), `Save the ${here.name} map as it is now`);
       button(bar, "folder-open", "Load", () => p.loadScene(here), saved ? `Back to the save from ${saved.at}` : "Nothing saved yet").disabled = !saved;
       button(bar, "rotate-ccw", "Reset", () => p.resetScene(here), `Back to the beginning of the ${here.name} map`);
-      if (saved) el.createDiv({ text: `Saved ${saved.at}` }).style.cssText = "font-size:var(--font-ui-smaller);color:var(--text-muted);margin-top:4px";
+      el.createDiv({ text: saved ? `Saved ${saved.at}` : "Not saved yet" }).style.cssText = "font-size:var(--font-ui-smaller);color:var(--text-muted);margin-top:4px";
     }
 
     let keys = Object.keys(p.rooms).filter((k) => p.rooms[k].scene === this.scene);
@@ -583,13 +734,52 @@ class DmPanel extends ItemView {
     head("Fight");
     p.fightRow(stack(), room);
 
+    head("Sound");
+    const snd = stack();
+    button(snd, p.settings.sound ? "volume-2" : "volume-x", `Sound: ${p.settings.sound ? "ON" : "off"}`, () => p.toggleSound(), "On: each map has its background and actions play their effects");
+    button(snd, "square", "Stop all", () => p.stopSound());
+    const cues = here ? p.sounds.maps?.[here.scene.split("/").pop().replace(/\.atlasmap$/, "")]?.effects || [] : [];
+    for (const c of cues) if (p.soundFile(c)) button(snd, "music", c, () => p.play(c));
+
+    if (this.cards?.length) {
+      head("Attacks and saves");
+      const pickC = el.createEl("select", { cls: "dropdown" });
+      pickC.style.cssText = "width:100%;margin-bottom:6px";
+      for (const c of this.cards) pickC.createEl("option", { text: c, value: c });
+      if (!this.cards.includes(this.card)) this.card = this.cards[0];
+      pickC.value = this.card;
+      pickC.addEventListener("change", async () => { this.card = pickC.value; await this.load(); });
+      const c = this.stat;
+      if (c) {
+        el.createDiv({ text: `AC ${c.ac}  ·  HP ${c.hp}` }).style.cssText = "margin-bottom:4px;color:var(--text-muted)";
+        const acts = stack();
+        for (const a of (c.actions || []).filter(rollable)) button(acts, "swords", a.name.replace(/\s*\(.*$/, ""), () => p.note(`${this.card}: ${a.name}`, rollAction(a)), a.desc);
+        const saves = stack();
+        saves.style.marginTop = "4px";
+        ABILITIES.forEach((ab, i) => {
+          const mod = Math.floor(((c.stats?.[i] ?? 10) - 10) / 2);
+          button(saves, "shield", `${ab} ${mod < 0 ? "−" : "+"}${Math.abs(mod)}`, () => { const d = die(20); p.note(`${this.card}: ${ab} save`, `d20 ${d} ${mod < 0 ? "−" : "+"} ${Math.abs(mod)}`, d + mod); });
+        });
+        if ((c.traits || []).some((t) => t.name === "Undead Fortitude")) {
+          const mod = Math.floor(((c.stats?.[2] ?? 10) - 10) / 2);
+          button(stack(), "heart-pulse", "Undead Fortitude", () => { const d = die(20), total = d + mod; p.note(`${this.card}: Undead Fortitude`, total - 5 >= 1 ? `Rolled ${total}: stays up at 1 HP if the damage was ${total - 5} or less (not radiant or a critical)` : `Rolled ${total}: it drops`); });
+        }
+      }
+    }
+
+    if (this.trapList?.length) {
+      head("Traps and hazards");
+      const tr = stack();
+      for (const t of this.trapList) button(tr, "triangle-alert", t.name, () => p.springTrap(t.name), t.where);
+    }
+
     head("Roll tables");
     const tables = stack();
     for (const t of this.tables) button(tables, "dices", t.title, () => p.rollTable(t.title));
     for (const [i, r] of p.results.entries()) {
-      const card = el.createDiv();
-      card.style.cssText = `margin-top:8px;padding:8px;border:1px solid var(--background-modifier-border);border-radius:6px;white-space:pre-wrap;user-select:text;opacity:${i ? 0.6 : 1}`;
-      card.createEl("strong", { text: `${r.title}: ${r.n}` });
+      const card = out.createDiv();
+      card.style.cssText = `${i ? "margin-top:8px;border-top:1px solid var(--background-modifier-border);padding-top:6px;" : ""}white-space:pre-wrap;user-select:text;opacity:${i ? 0.6 : 1}`;
+      card.createEl("strong", { text: r.n === undefined ? r.title : `${r.title}: ${r.n}` });
       card.createDiv({ text: r.text });
     }
     el.scrollTop = top;

@@ -6,6 +6,7 @@ tags: [mortuary, creature]
 ```statblock
 creature: "Rat"
 name: "Cranium Rat"
+ac: 12
 stats: [2, 14, 10, 4, 11, 8]
 languages: "telepathy 30 ft."
 image: "atlas-vtt/assets/mortuary/art/rat-brown-token.webp"

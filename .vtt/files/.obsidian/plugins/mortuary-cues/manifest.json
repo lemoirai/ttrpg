@@ -1,2 +1,2 @@
-{ "id": "mortuary-cues", "name": "Mortuary cues", "version": "0.10.0", "minAppVersion": "1.5.0",
+{ "id": "mortuary-cues", "name": "Mortuary cues", "version": "0.11.0", "minAppVersion": "1.5.0",
   "description": "Buttons in DM notes that drive the Atlas scenes ..", "author": "local", "isDesktopOnly": true }

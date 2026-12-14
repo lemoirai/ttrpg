@@ -122,4 +122,21 @@ In the **DM panel**, pick the map first. Each map has **one save**.
 
 **Zoom:** each map remembers where you left it, also after restarting Obsidian. Reset doesn't move your view.
 
+## Rolls and traps
+In the DM panel, rolls appear in the box at the top.
+
+- **Attacks and saves:** pick a creature on the map, then an attack (to hit and damage), a save (STR to CHA) or **Undead Fortitude**. A natural 20 doubles the damage dice.
+- **Traps and hazards:** shows the trigger, the DCs and the effect, and rolls the damage.
+- **In the prep:** **Trap: …** and dice buttons sit at the lines where they happen.
+
+## Sound
+In the DM panel, press **Sound** to turn it on (it starts off). Then:
+
+- Each map plays its own background: rain (Mortuary), cave (Ossuary and Sewers).
+- Effects fire on their own: revealing some rooms, showing or spawning creatures, and springing traps. The bell plays for the second Dead Rise wave.
+- The buttons under **Sound** play this map's effects by hand. **Stop all** silences everything.
+- Played by **DnDJay Soundboard**, which has a loadout for each map (Mortuary, Ossuary, Sewers) with volume sliders.
+
+Sound credits: `atlas-vtt/assets/mortuary/sounds/effects/CREDITS.md`.
+
 *Art and map credits: `atlas-vtt/assets/mortuary/CREDITS.md`. Maps by Dyson Logos (free for personal use).*

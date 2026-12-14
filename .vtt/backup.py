@@ -15,6 +15,9 @@ PATTERNS = [
     "atlas-vtt/collections/Default/tokens/*mortuary*",
     "atlas-vtt/assets/mortuary/CREDITS.md",
     "atlas-vtt/assets/mortuary/art/*",
+    "atlas-vtt/assets/mortuary/sounds/*",
+    "atlas-vtt/assets/mortuary/sounds/effects/*",
+    ".obsidian/plugins/dndjay/data.json",
     ".obsidian/plugins/mortuary-cues/*",
     *[f"{BUILD}/{p}" for p in (
         "README.md", "walk.json", "cue_rooms.py", "atlas/scenes.py", "atlas/build2.py", "atlas/encounters.py",

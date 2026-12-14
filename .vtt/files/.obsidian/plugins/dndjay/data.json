@@ -1,0 +1,271 @@
+{
+  "loadouts": [
+    {
+      "id": "default",
+      "name": "Default",
+      "pads": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quickPads": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "mortuary-1-mortuary",
+      "name": "Mortuary",
+      "pads": [
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/Thunderstorm.opus",
+          "name": "Rain"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/Campfire.opus",
+          "name": "Campfire"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/drip.ogg",
+          "name": "Drip"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/water.ogg",
+          "name": "Water"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/Cave.opus",
+          "name": "Cave"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quickPads": [
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/bell.ogg",
+          "name": "Bell"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/zombie.ogg",
+          "name": "Zombie"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/door.ogg",
+          "name": "Door"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/trap.ogg",
+          "name": "Trap"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/cart.ogg",
+          "name": "Cart"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/furnace.ogg",
+          "name": "Furnace"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/burst.ogg",
+          "name": "Burst"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/ward.ogg",
+          "name": "Ward"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/spell.ogg",
+          "name": "Spell"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/rats.ogg",
+          "name": "Rats"
+        },
+        null,
+        null
+      ]
+    },
+    {
+      "id": "mortuary-2-ossuary",
+      "name": "Ossuary",
+      "pads": [
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/Cave.opus",
+          "name": "Cave"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/Campfire.opus",
+          "name": "Campfire"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/drip.ogg",
+          "name": "Drip"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/water.ogg",
+          "name": "Water"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/Thunderstorm.opus",
+          "name": "Rain"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quickPads": [
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/drip.ogg",
+          "name": "Drip"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/water.ogg",
+          "name": "Water"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/rats.ogg",
+          "name": "Rats"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/swarm.ogg",
+          "name": "Swarm"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/trap.ogg",
+          "name": "Trap"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/door.ogg",
+          "name": "Door"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/burst.ogg",
+          "name": "Burst"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/ward.ogg",
+          "name": "Ward"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/spell.ogg",
+          "name": "Spell"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/zombie.ogg",
+          "name": "Zombie"
+        },
+        null,
+        null
+      ]
+    },
+    {
+      "id": "mortuary-3-sewers",
+      "name": "Sewers",
+      "pads": [
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/Cave.opus",
+          "name": "Cave"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/Campfire.opus",
+          "name": "Campfire"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/drip.ogg",
+          "name": "Drip"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/water.ogg",
+          "name": "Water"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/Thunderstorm.opus",
+          "name": "Rain"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quickPads": [
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/drip.ogg",
+          "name": "Drip"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/water.ogg",
+          "name": "Water"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/rats.ogg",
+          "name": "Rats"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/swarm.ogg",
+          "name": "Swarm"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/trap.ogg",
+          "name": "Trap"
+        },
+        {
+          "path": "atlas-vtt/assets/mortuary/sounds/effects/burst.ogg",
+          "name": "Burst"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "activeLoadoutId": "mortuary-1-mortuary",
+  "autoplay": true,
+  "scene": {
+    "transition": "smooth",
+    "unselected": "keep"
+  },
+  "projector": {
+    "host": "raspberrypi.local",
+    "port": 8765
+  },
+  "channelNames": [
+    "Channel 1",
+    "Channel 2",
+    "Channel 3",
+    "Effect"
+  ]
+}

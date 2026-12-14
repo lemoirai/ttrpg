@@ -56,10 +56,12 @@ SB["spreader"] = creature("Zombie Plague Spreader", {
      ("Virulent Miasma (1/Day)", "The plague spreader releases toxic gas in a 30-foot-radius sphere centered on itself. Each creature in that area must make a DC 12 Constitution saving throw, taking 14 (4d6) poison damage on a failed save, or half as much damage on a successful one. A Humanoid reduced to 0 hit points by this damage dies and rises as a zombie 1 minute later (PCs: use the decided revival rule). The zombie acts immediately after the plague spreader in the initiative count.")],
     note="*The DM's own stat block from the Sigil prep (Adventure 12), unchanged.*")
 SB["teth"] = creature("Brother Teth", {"creature": "Cult Fanatic", "name": "Brother Teth", "hp": 33, "hit_dice": "6d8 + 6", "image": f"{ART}/class-occultist.webp"},
-    [("Dark Devotion", "Teth has advantage on saving throws against being charmed or frightened."),
+    [("Spellcasting", "4th-level caster (Wisdom). Spell save DC 11, +3 to hit. Cantrips: light, sacred flame (DEX save, 1d8 radiant), thaumaturgy. 1st level (4 slots): command, inflict wounds (+3 to hit, 3d10 necrotic), shield of faith. 2nd level (3 slots): hold person, spiritual weapon (+3 to hit, 1d8 + 1 force)."),
+     ("Dark Devotion", "Teth has advantage on saving throws against being charmed or frightened."),
      ("Clouded Eye", "His left eye is clouded: infected, and a true believer. Players can't easily tell which came first. Carries Handout I."),
      ("The Backup Bell", "If he rings it (an action), the Wake Clock jumps to 6."),
      ("Lines & Veils", "Command and hold person are fine as brief effects; never use them to make a PC act against an ally.")],
+    [('Multiattack', 'The fanatic makes two melee attacks.'), ('Dagger', 'Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one creature. Hit: 4 (1d4 + 2) piercing damage.'), ('Inflict Wounds (1st level)', 'Melee Spell Attack: +3 to hit, reach 5 ft., one creature. Hit: 16 (3d10) necrotic damage.'), ('Spiritual Weapon (2nd level, bonus action)', 'Melee Spell Attack: +3 to hit, one creature. Hit: 5 (1d8 + 1) force damage.'), ('Sacred Flame (cantrip)', 'One creature within 60 feet makes a DC 11 Dexterity saving throw or takes 4 (1d8) radiant damage.')],
     note="*SRD Cult Fanatic as a named Vecnan.*")
 SB["cultist"] = creature("Vecnan Cultist", {"creature": "Cultist", "name": "Vecnan Cultist", "image": f"{ART}/hooded-men.webp"},
     note="*SRD Cultist. Spare hands for Teth, or a redeemable cultist (mercy).*")
@@ -72,10 +74,10 @@ SB["orvan"] = creature("Clerk Orvan", {"creature": "Commoner", "name": "Clerk Or
 RAT_T = [("Illumination", "As a bonus action, the rat can shed dim light from its brain in a 5-foot radius or extinguish it."),
          ("Telepathic Shroud", "Immune to effects that would sense its emotions or read its thoughts, and to divination, unless it chooses to share (a willing rat can talk to Lucida)."),
          ("Hive (arc note)", "Hive rats share what they see. Freed (Unbound) and Remembering rats don't, and speak for themselves.")]
-SB["rat"] = creature("Cranium Rat", {"creature": "Rat", "name": "Cranium Rat", "stats": [2, 14, 10, 4, 11, 8], "languages": "telepathy 30 ft.", "image": f"{ART}/rat-brown-token.webp"},
+SB["rat"] = creature("Cranium Rat", {"creature": "Rat", "name": "Cranium Rat", "ac": 12, "stats": [2, 14, 10, 4, 11, 8], "languages": "telepathy 30 ft.", "image": f"{ART}/rat-brown-token.webp"},
     RAT_T, [("Bite", "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1 piercing damage. A Hive rat's bite: DC 13 Constitution save or Infected.")],
     note="*SRD Rat with homebrew cranium-rat traits (the book version is in Monsters of the Multiverse). One note serves the Hive, Subject group C, the conflicted rat and the Remembering scout: ring colors tell them apart.*")
-SB["swarm"] = creature("Swarm of Cranium Rats", {"creature": "Swarm of Rats", "name": "Swarm of Cranium Rats (Hive)", "hp": "76 (17d8)", "cr": "5",
+SB["swarm"] = creature("Swarm of Cranium Rats", {"creature": "Swarm of Rats", "name": "Swarm of Cranium Rats (Hive)", "ac": 12, "hp": "76 (17d8)", "cr": "5",
     "stats": [9, 14, 10, 15, 11, 14], "languages": "telepathy 30 ft.", "image": f"{ART}/rat-black-token.webp"},
     [RAT_T[0], RAT_T[1], ("Swarm", "The swarm can occupy another creature's space and vice versa, and it can move through any opening large enough for a Tiny rat. It can't regain hit points or gain temporary hit points.")],
     [("Multiattack", "The swarm makes two Bite attacks."),

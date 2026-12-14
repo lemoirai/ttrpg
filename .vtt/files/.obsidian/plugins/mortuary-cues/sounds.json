@@ -1,0 +1,98 @@
+{
+ "files": {
+  "bell": "atlas-vtt/assets/mortuary/sounds/effects/bell.ogg",
+  "zombie": "atlas-vtt/assets/mortuary/sounds/effects/zombie.ogg",
+  "rats": "atlas-vtt/assets/mortuary/sounds/effects/rats.ogg",
+  "swarm": "atlas-vtt/assets/mortuary/sounds/effects/swarm.ogg",
+  "door": "atlas-vtt/assets/mortuary/sounds/effects/door.ogg",
+  "trap": "atlas-vtt/assets/mortuary/sounds/effects/trap.ogg",
+  "burst": "atlas-vtt/assets/mortuary/sounds/effects/burst.ogg",
+  "water": "atlas-vtt/assets/mortuary/sounds/effects/water.ogg",
+  "drip": "atlas-vtt/assets/mortuary/sounds/effects/drip.ogg",
+  "furnace": "atlas-vtt/assets/mortuary/sounds/effects/furnace.ogg",
+  "cart": "atlas-vtt/assets/mortuary/sounds/effects/cart.ogg",
+  "ward": "atlas-vtt/assets/mortuary/sounds/effects/ward.ogg",
+  "spell": "atlas-vtt/assets/mortuary/sounds/effects/spell.ogg",
+  "rain": "atlas-vtt/assets/mortuary/sounds/Thunderstorm.opus",
+  "cave": "atlas-vtt/assets/mortuary/sounds/Cave.opus",
+  "campfire": "atlas-vtt/assets/mortuary/sounds/Campfire.opus"
+ },
+ "maps": {
+  "1-mortuary": {
+   "label": "Mortuary",
+   "ambience": "rain",
+   "effects": [
+    "bell",
+    "zombie",
+    "door",
+    "trap",
+    "cart",
+    "furnace",
+    "burst",
+    "ward",
+    "spell",
+    "rats"
+   ]
+  },
+  "2-ossuary": {
+   "label": "Ossuary",
+   "ambience": "cave",
+   "effects": [
+    "drip",
+    "water",
+    "rats",
+    "swarm",
+    "trap",
+    "door",
+    "burst",
+    "ward",
+    "spell",
+    "zombie"
+   ]
+  },
+  "3-sewers": {
+   "label": "Sewers",
+   "ambience": "cave",
+   "effects": [
+    "drip",
+    "water",
+    "rats",
+    "swarm",
+    "trap",
+    "burst"
+   ]
+  }
+ },
+ "triggers": {
+  "trap:Toxic needle": "trap",
+  "trap:Oil slick": "furnace",
+  "trap:Wedged door": "door",
+  "trap:Corpse cart": "cart",
+  "trap:Plague puff": "burst",
+  "trap:Drain flood": "water",
+  "reveal:cold": "door",
+  "reveal:crematorium": "furnace",
+  "reveal:lab": "ward",
+  "reveal:drawers": "door",
+  "reveal:shrine": "spell",
+  "reveal:mainhall": "drip",
+  "reveal:manhole": "drip",
+  "spawn:clock5": "zombie",
+  "spawn:clock7": "zombie",
+  "spawn:waking": "zombie",
+  "spawn:unit": "zombie",
+  "spawn:dead-rise": "zombie",
+  "spawn:dead-rise-2": "bell",
+  "spawn:dead-rise-3": "swarm",
+  "spawn:hive-rats": "rats",
+  "spawn:subject-c": "rats",
+  "spawn:gauntlet-swarm": "swarm",
+  "show:plague-zombie": "zombie",
+  "show:plague-ogre-zombie": "zombie",
+  "show:plague-spreader": "zombie",
+  "show:brother-teth": "spell",
+  "show:hive-rat": "rats",
+  "show:subject-c-rat": "rats",
+  "show:swarm-cranium-rats": "swarm"
+ }
+}
