@@ -9,6 +9,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |13 (+1)|6 (-2)|16 (+3)|3 (-4)|6 (-2)|5 (-3)|
+
 ___
 - **Saving Throws** Wis +0
 - **Immunities** Poison; Exhaustion, Poisoned

@@ -9,6 +9,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |5 (-3)|14 (+2)|10 (+0)|9 (-1)|11 (+0)|10 (+0)|
+
 ___
 - **Skills** Perception +2, Stealth +4
 - **Damage Vulnerabilities** Fire

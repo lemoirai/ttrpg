@@ -9,6 +9,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |10 (+0)|16 (+3)|12 (+1)|8 (-1)|12 (+1)|14 (+2)|
+
 ___
 - **Saving Throws** Dex +5, Cha +4
 - **Gear** six *Daggers*, *Leather Armor*

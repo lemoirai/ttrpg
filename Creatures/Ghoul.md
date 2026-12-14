@@ -9,6 +9,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |13 (+1)|15 (+2)|10 (+0)|7 (-2)|10 (+0)|6 (-2)|
+
 ___
 - **Immunities** Poison; Charmed, Exhaustion, Poisoned
 - **Senses** Darkvision 60 ft., Passive Perception 10

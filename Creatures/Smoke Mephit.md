@@ -9,6 +9,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |6 (-2)|14 (+2)|12 (+1)|10 (+0)|10 (+0)|11 (+0)|
+
 ___
 - **Skills** Perception +2, Stealth +4
 - **Immunities** Fire, Poison; Exhaustion, Poisoned

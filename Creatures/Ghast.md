@@ -9,6 +9,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |16 (+3)|17 (+3)|10 (+0)|11 (+0)|10 (+0)|8 (-1)|
+
 ___
 - **Saving Throws** Wis +2
 - **Damage Resistances** Necrotic

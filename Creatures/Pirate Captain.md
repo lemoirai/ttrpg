@@ -9,6 +9,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |10 (+0)|18 (+4)|14 (+2)|10 (+0)|14 (+2)|17 (+3)|
+
 ___
 - **Saving Throws** Str +3, Dex +7, Wis +5, Cha +6
 - **Skills** Acrobatics +7, Perception +5

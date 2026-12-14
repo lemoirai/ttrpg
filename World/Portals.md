@@ -44,6 +44,7 @@ Since Adventure 14 the Guild **can reopen** portals it has already been through.
 Sigil → **Lunia** (through an orderly forest, guided by Flint) → **Beastlands** (eclipse layer; tabaxi guides) → **Ysgard** (a shipwreck's captain's-quarters door; now a battlefield) → **Niflheim**, at the **Foundation of Loss** (the guardian dragon takes something precious from each traveller) → **the Shadowfell** (the Shadovar enclave, now fallen).
 
 ## Lu's keys (Adventure 5): what each opens
+
 | Destination | Key |
 |---|---|
 | Mechanus / Regulus | Bronze gear with 13 teeth that vibrates rhythmically |

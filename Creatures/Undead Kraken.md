@@ -49,6 +49,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |30 (+10)|11 (+0)|26 (+8)|22 (+6)|18 (+4)|20 (+5)|
+
 ___
 - **Saving Throws** Str +17, Dex +7, Con +15, Wis +11
 - **Skills** History +13, Perception +11

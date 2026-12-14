@@ -9,6 +9,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |8 (-1)|12 (+1)|12 (+1)|9 (-1)|11 (+0)|7 (-2)|
+
 ___
 - **Skills** Stealth +3
 - **Immunities** Poison; Exhaustion, Poisoned

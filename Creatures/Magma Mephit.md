@@ -9,6 +9,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |8 (-1)|12 (+1)|12 (+1)|7 (-2)|10 (+0)|10 (+0)|
+
 ___
 - **Skills** Stealth +3
 - **Damage Vulnerabilities** Cold

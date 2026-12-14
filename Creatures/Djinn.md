@@ -9,6 +9,7 @@ ___
 |STR|DEX|CON|INT|WIS|CHA|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |21 (+5)|15 (+2)|22 (+6)|15 (+2)|16 (+3)|20 (+5)|
+
 ___
 - **Saving Throws** Dex +6, Wis +7
 - **Immunities** Lightning, Thunder

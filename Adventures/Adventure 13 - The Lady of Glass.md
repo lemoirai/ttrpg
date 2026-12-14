@@ -1,4 +1,5 @@
 # The Lady of Glass (Adventure 13)
+
 > [!warning] Stub. Summary from the DM interview (13 Dec 2026); the full report is pending.
 
 - **Session date:** ? (between Jun and Dec 2026)

@@ -3,6 +3,7 @@
 Everyone named in the adventure logs and character threads, grouped by where they turned up. "Status" is as of the last thing we know.
 
 ## Sigil
+
 | Name | Who | Status / Notes |
 |---|---|---|
 | **Naiobe** | Planewalker's Guild Factotum and the party's **House Captain**; lives at the Brewery | Survived an ambush during the Mural run; has seen the Lady of Pain up close |
@@ -21,6 +22,7 @@ Everyone named in the adventure logs and character threads, grouped by where the
 | **Renesnuprah "Rene"** | Time dragon reborn as a wyrmling, living in the Feydark Estate (Mycieli) parlour; ran the gala time loop | Lash's most loyal audience |
 
 ## Lunia (Mount Celestia)
+
 | Name | Who | Notes |
 |---|---|---|
 | **Flint** | Tiefling shepherd, last of the Order of Planes-Militant (Ilmater) | Unhappy with how the party handled things at first. **Cured of his apathy** by *remove curse* (Adventure 14), gave the party a Wand of Guiding Bolt, and guided them through Lunia (17) |
@@ -29,6 +31,7 @@ Everyone named in the adventure logs and character threads, grouped by where the
 | **Raxia** | Hound archon | Warned that archon presence will increase |
 
 ## Othrys (Carceri)
+
 | Name | Who | Notes |
 |---|---|---|
 | **Tristan** | Local guide | Betrayed the party; killed |
@@ -36,6 +39,7 @@ Everyone named in the adventure logs and character threads, grouped by where the
 | Incantifier cell | Portal thieves | Leader killed; the released captive was killed by locals |
 
 ## Feywild
+
 | Name | Who | Notes |
 |---|---|---|
 | **Oberon**, the Green Lord | Seelie King | Grudgingly gave the Estate key |
@@ -47,11 +51,13 @@ Everyone named in the adventure logs and character threads, grouped by where the
 | **Briecan** | Came from Carceri with an entourage | Some of the entourage now guard Aestra's barracks |
 
 ## The Gale Runner & Elemental Air
+
 | Name | Who | Notes |
 |---|---|---|
 | **Robyn** | Djinn captain who *is* bound into the *Gale Runner*; old friend of Sigil | Freed; gave the party a whistle key. Their kin's ships are being taken by Vecnans |
 
 ## Lu's Maze
+
 | Name | Who | Notes |
 |---|---|---|
 | **Alluvius "Lu" Ruskin** | Elderly tiefling wizard, portal-key dealer (Tivvum's Antiquities). Fought Rowan Darkwood in the Faction War, then was mazed for trying to steal the Lady's power | Knocked out; her shop was looted of keys. Coveted Gwyneth's scimitar |
@@ -59,6 +65,7 @@ Everyone named in the adventure logs and character threads, grouped by where the
 | **Ly'Kritch** | Shadow demon patron of Djhek'nlarr | Declined to fight |
 
 ## Mechanus · Limbo · Siege
+
 | Name | Who | Notes |
 |---|---|---|
 | **Seth von Bernholf** | Undead necromancer of the Cult of Vecna (spelled "Burnholf" in Lash's thread) | Seen in Mechanus; commanded the djinn siege ship in Session 12 |
@@ -71,6 +78,7 @@ Everyone named in the adventure logs and character threads, grouped by where the
 - **Echo** (Mote's ashen raven familiar, who mimics a long-dead scribe)
 
 ## Added after the DM interviews (Adventures 6–17)
+
 | Name | Who | Notes |
 |---|---|---|
 | **Kazreena** | Nymph, lady of the Mycieli Estate (Feydark) | Wanted to make her domain a demiplane safe from the unravelling |

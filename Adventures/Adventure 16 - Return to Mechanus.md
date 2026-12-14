@@ -1,4 +1,5 @@
 # Return to Mechanus (Adventure 16)
+
 > [!warning] Stub. Summary from the DM interviews and DM notes (13 Dec 2026); the full report is pending. Items marked [?] come from DM prep and aren't confirmed at the table yet.
 
 - **Session date:** 23 Jul 2026
