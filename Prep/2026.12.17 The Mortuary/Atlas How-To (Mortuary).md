@@ -83,7 +83,7 @@ The numbered and lettered circles are **GM-only**. **Click one** to open its sec
 ## Buttons in the prep
 The same buttons are in two places: the **DM panel** beside the map, and a block under each area of the prep (reading view; the sewers' block is a folded **Sewer controls** box after area 6).
 
-**Open the panel:** **DM panel** at the top right of the map, or the crossed-swords ribbon icon. Pick the room from the list; it shows the rooms of the map you have open. It also has the roll tables. Keep it off any screen your players see.
+**Open the panel:** **DM panel** at the top right of the map, or the crossed-swords ribbon icon. Switch maps with the **Mortuary**, **Ossuary** and **Sewers** buttons, then pick a room from the list (the rooms on that map). It also has the roll tables. Keep it off any screen your players see.
 
 | Button | What it does |
 |---|---|

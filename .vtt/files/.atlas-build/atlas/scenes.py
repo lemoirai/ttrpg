@@ -101,6 +101,7 @@ if __name__ == "__main__":
 
     # 2. DRAINS AND OSSUARY: Ossuary of Whispers (label-free version)
     scene("2-ossuary", "Mortuary 2: The Drains and Ossuary (below)", "ossuary-untagged.jpg", 75, [
+        ] + PCS([(17, 37), (19, 37), (17, 35), (20, 36), (15, 37)]) + [
         ("brother-teth", 28, 9, True), ("conflicted-rat", 29, 7, True, "The Conflicted Rat (caged)"),
         ("remembering-scout", 19, 14, True), ("hive-rat", 12, 22, True, "Hive Rat (sluice)"), ("hive-rat", 12, 27, True, "Hive Rat (sluice)"),
         ("hive-rat", 12, 32, True, "Hive Rat (sluice)"), ("swarm-cranium-rats", 17, 27, True, "Swarm (only if cruel to rats)")],

@@ -2,6 +2,8 @@
 // Uses Atlas's internal store (tested on 0.22.1); an Atlas update may break it.
 const { Plugin, Notice, TFile, ItemView, MarkdownRenderChild, setIcon } = require("obsidian");
 const PANEL = "mortuary-dm-panel";
+const SCENES = "atlas-vtt/collections/Default/scenes/Mortuary/";
+const MAPS = [["1-mortuary", "Mortuary"], ["2-ossuary", "Ossuary"], ["3-sewers", "Sewers"]].map(([f, name]) => ({ name, scene: `${SCENES}${f}.atlasmap` }));
 const TABLES = "ttrpg-sync/ttrpg-sync/Excluded/Mortuary (17 Dec)/The Mortuary - Roll Tables.md";
 const ENC = "atlas-vtt/collections/Default/encounters/Mortuary/encounter-mortuary-";
 const GRID = 75;
@@ -365,10 +367,17 @@ class DmPanel extends ItemView {
 
     p.undoButton(stack());
 
+    head("Map");
+    const maps = stack();
+    for (const m of MAPS) {
+      const b = button(maps, "map", m.name, async () => { await p.open(m, true); this.render(); });
+      if (m.scene === this.scene) b.addClass("mod-cta");
+    }
+
     let keys = Object.keys(p.rooms).filter((k) => p.rooms[k].scene === this.scene);
     if (!keys.length) keys = Object.keys(p.rooms);
     if (!keys.includes(this.roomKey)) this.roomKey = keys[0];
-    head("Room");
+    head(`Room on this map (${keys.length})`);
     const pick = el.createEl("select", { cls: "dropdown" });
     pick.style.cssText = "width:100%;margin-bottom:6px";
     for (const k of keys) pick.createEl("option", { text: p.rooms[k].name, value: k });
